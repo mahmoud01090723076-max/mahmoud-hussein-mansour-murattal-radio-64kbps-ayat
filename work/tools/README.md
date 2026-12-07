@@ -133,7 +133,13 @@ S3 graded 017 with tools copied from f7b23e1, which is before the dagger-alef fi
 
 `work/master_rejections.json` is one array for the build, not one per part and not one per slice: the key is part plus refno plus attempt time, since a part is the same part whoever downloads it, and the catalogue is build-wide, so a part with no entry is visibly absent. Each entry carries part, refno, file, bytes, sha1_12, decoded_s, catalogue_s, why, mode, at, and then `resolved`: either the clearing attempt's decoded_s and at, or false while it stands. A record of a part's state, not a list of bad luck. Slices deliver entries to append, never a file to overwrite.
 
-## Appending to a document: read it into a variable first
+## Changes that are shown not to have altered what they did not intend to alter
+
+Two claims of this species belong together here, because both are the same shape: a change is safe when it is shown not to have changed what it did not set out to change, not when it looks safe.
+
+**A cutter change.** `work/inertness_p68.json` on branch `p61-meta` (pushed, verified with `ls-remote`, not yet on main) carries the proof for part 68: master 11483208, catalogue 1688.0 s, decoded 1688.413 s, gated before either run, 286 blocks read once into a cache, then the part cut twice in `--dry` from that same cache with the old cutter at `8cf1ef0:tools/cut_part.py` and the committed one. Both produced 269 span rows; the diff over file name, start_s, end_s and plan_span is zero; the tables differ only in the three keys the new code adds at the top, `clearance_source`, `clearances_applied` and `coverage_cleared`, all empty with no flags. The method - same cache, two cutters, `--dry`, row-field diff - is what any future change to the cutter has to reproduce before it lands.
+
+### Appending to a document: read it into a variable first
 
 A one-line append written as `open(p,'w').write(open(p).read() + text)` truncates the file when the write handle is opened, before the read in the same expression runs. The read returns nothing, the write succeeds, and the file is left holding only the new section. This cost the README here 40 kB of content twice in one night, silently, because nothing about the call fails.
 
@@ -143,3 +149,15 @@ Read into a variable, then open for write:
     open(p, 'w', encoding='utf-8').write(s.rstrip('\n') + '\n' + new_section)
 
 And when a document is the deliverable, check its size against the previous commit before pushing it: `git diff --stat HEAD~1 -- README.md` showing 1 insertion and 3,000 deletions is the mistake announcing itself.
+
+## Rule 155: a synonym substitution is its own class
+
+S5's row in 035043: the read's last token is تبديلة where 35:43 ends تحويلا. Both words mean change. This is not a phonetic garble, it is a semantic substitution - the recogniser heard enough of the shape to land on a word that means the same thing in the same place.
+
+It is its own class, distinct from a garble, because a garble announces itself and a synonym does not: it produces a row that looks like a word, sits in a plausible position, carries the right meaning, and is not the ayah. Every screen we have will pass it. The resolution is a window and only a window: the window decides whether the file carries the right word and the read substituted, or the file carries a word the ayah does not have. A synonym mismatch is never closed by a rung of the ladder, never closed by a count, and never re-cut on a lane's judgement.
+
+Two consequences belong in the same place. The ladder is sound against it - a synonym fails the skeleton rung because the skeleton differs, so the ladder flags it rather than hiding it, and rule 155 is not a hole in rule 154. And the class is invisible to every duration and count screen, so the only way it is ever found is a human or a window reading the differing token and noticing that the meaning fits. The count of synonym mismatches across the corpus is therefore a number we do not have and cannot get cheaply, and this record says so rather than implying the reads have covered it.
+
+## A lane without push credentials is a working arrangement, not a gap
+
+S5 cannot push: its credentials are blocked, so its slice arrives as local commits and files that are applied here, with a local hash per surah. That is how this lane delivers, and the record says so, so that a later reader does not find a slice apparently missing from main and conclude it was never done.
