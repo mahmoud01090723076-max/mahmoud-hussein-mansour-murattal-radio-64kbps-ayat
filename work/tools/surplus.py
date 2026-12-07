@@ -158,6 +158,13 @@ def main():
         nxt_toks = [norm(x) for x in nxt.split() if norm(x)]
         own = [norm(x) for x in ref.get(name, '').split() if norm(x)]
         own_tail = ''.join(own[-4:])
+        # split: one reference word heard as two tokens, the mirror of fusion. It makes the heard count
+        # long and shows up here as a surplus, and it is not a cut fault - the words are this ayah's own.
+        # Consulted BEFORE the late-cut test, because a split can open on a string that also looks like
+        # the next ayah's first word.
+        for w in own:
+            if len(w) >= 3 and concat and concat == w:
+                return 'split (one reference word heard as two tokens; not a cut fault)'
         if nxt_toks and concat and (concat.startswith(nxt_toks[0]) or nxt_toks[0].startswith(concat)):
             return 'opens on the next ayah (late-cut candidate)'
         if concat and own_tail and (concat in own_tail or own_tail.endswith(concat)):
