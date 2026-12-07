@@ -65,6 +65,16 @@ def main():
     print('  duration-checked per the manifest, came down right: %d %s' % (len(gated), gated))
     print('  never checked by this build (no entry and not in the manifest verification): %d %s'
           % (len(never), never))
+    gates_p = os.path.join(ROOT, 'work', 'master_gates.json')
+    gates = load(gates_p, [])
+    gated = {g.get('part') for g in gates}
+    neither = sorted(p.get('part') for p in parts
+                     if p.get('part') not in seen_parts and p.get('part') not in gated)
+    print('gates recorded (master_gates.json): %d parts' % len(gated))
+    if gates:
+        worst = max((abs(g['delta_s']) for g in gates if g.get('delta_s') is not None), default=0)
+        print('  largest |decoded - catalogue| across recorded gates: %.3f s' % worst)
+    print('parts with neither a gate nor a rejection recorded: %d %s' % (len(neither), neither))
     print('RESULT: %s' % ('FAIL - %d problem(s)' % bad if bad else 'ok'))
     return 1 if bad else 0
 
