@@ -95,8 +95,14 @@ def download(url, p, mode):
 
 
 def gate(p, dur_cat, tol):
-    """returns (ok, why) - the duration against the catalogue is the only gate"""
-    d = decoded_s(p)
+    """returns (ok, why) - the duration against the catalogue is the only gate.
+    A decode failure is a FAILED ATTEMPT, not a crash: a partially written part file makes ffmpeg
+    fail, and a traceback reads to a worker as 'the master is gone'. S2 hit this twice on part 24
+    and the part completed on the third path."""
+    try:
+        d = decoded_s(p)
+    except Exception as e:
+        return False, 'decode failed: %s' % str(e)[:200]
     if d < dur_cat - tol:
         return False, 'short: decoded %.3f s against catalogue %s s' % (d, dur_cat)
     if d > dur_cat + tol:

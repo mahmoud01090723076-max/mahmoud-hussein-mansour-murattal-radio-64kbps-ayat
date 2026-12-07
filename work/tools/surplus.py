@@ -46,6 +46,13 @@ def norm(w):
 BISM = ['بسم', 'الله', 'الرحمن', 'الرحيم']
 
 
+def norm_nodag(w):
+    """the basmala comparison drops the dagger alef entirely. The reference writes الرحمن with a
+    superscript alef, so the converting fold reads الرحمان and the four-token test stops matching,
+    which makes every surah-opening file look one edge wrong."""
+    return norm(w.replace('\u0670', ''))
+
+
 def load_ref(path=None):
     path = path or os.path.join(ROOT, 'work', 'tools', 'quran-uthmani.txt')
     ref = {}
@@ -64,7 +71,7 @@ def expected(name, ref):
     if not t:
         return None
     toks = [x for x in t.split() if norm(x)]
-    if name.endswith('001') and [norm(x) for x in toks[:4]] == [norm(x) for x in BISM]:
+    if name.endswith('001') and [norm_nodag(x) for x in toks[:4]] == [norm_nodag(x) for x in BISM]:
         toks = toks[4:]
     return toks
 
@@ -142,7 +149,22 @@ def main():
             if dur.get(n):
                 rec['silence_after_speech_s'] = round(dur[n] - rec['last_speech_end_s'], 2)
         out[n] = rec
-    late = {k: v['surplus_tokens'] for k, v in out.items() if v['surplus_tokens']}
+    def classify(name, toks):
+        """S2's rule: a surplus is a late cut only if it opens on the NEXT ayah's first word.
+        A surplus that repeats this ayah's own tail is the reader repeating, inside the file."""
+        concat = ''.join(norm(t) for t in toks)
+        s_, a_ = int(name[:3]), int(name[3:])
+        nxt = ref.get('%03d%03d' % (s_, a_ + 1), '')
+        nxt_toks = [norm(x) for x in nxt.split() if norm(x)]
+        own = [norm(x) for x in ref.get(name, '').split() if norm(x)]
+        own_tail = ''.join(own[-4:])
+        if nxt_toks and concat and (concat.startswith(nxt_toks[0]) or nxt_toks[0].startswith(concat)):
+            return 'opens on the next ayah (late-cut candidate)'
+        if concat and own_tail and (concat in own_tail or own_tail.endswith(concat)):
+            return "repeat of this ayah's own tail (not a cut fault)"
+        return 'unclassified'
+    late = {k: {'tokens': v['surplus_tokens'], 'class': classify(k, v['surplus_tokens'])}
+            for k, v in out.items() if v['surplus_tokens']}
     early = {k: v.get('silence_after_speech_s') for k, v in out.items() if not v['reached_last_word']}
     res = {'surah': surah, 'edition': ed, 'files': len(out), 'late_cut_candidates': late,
            'never_reached_last_word': early, 'per_file': out,
@@ -163,7 +185,7 @@ def main():
         json.dump(table, open(tpath, 'w'), ensure_ascii=False, indent=1)
     print(surah, 'files', len(out), 'late-cut candidates', len(late), 'early-cut candidates', len(early))
     for k, v in list(late.items())[:20]:
-        print('  LATE', k, v)
+        print('  SURPLUS', k, v['class'], v['tokens'])
     for k, v in list(early.items())[:20]:
         print('  EARLY', k, 'silence after speech', v)
 

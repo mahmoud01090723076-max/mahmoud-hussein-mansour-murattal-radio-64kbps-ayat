@@ -37,6 +37,13 @@ def cls(heard, exp):
 
 PASS = {'exact', 'orthographic', 'final-vowel', 'fragment-of-word', 'recogniser-spelling'}
 BISM = ['بسم', 'الله', 'الرحمن', 'الرحيم']
+
+
+def norm_nodag(w):
+    """the basmala comparison drops the dagger alef entirely. The reference writes الرحمن with a
+    superscript alef, so the converting fold reads الرحمان and the four-token test stops matching,
+    which makes every surah-opening file look one edge wrong."""
+    return norm(w.replace('\u0670', ''))
 ref = {}
 for s in range(17, 22):
     for a in json.load(open('/tmp/w13/ref/ref_%d.json' % s))['data']['ayahs']:
@@ -46,7 +53,7 @@ def expected(name):
     t = ref.get(name, '')
     if not t: return None
     toks = [x for x in t.split() if norm(x)]
-    if name.endswith('001') and [norm(x) for x in toks[:4]] == [norm(x) for x in BISM]:
+    if name.endswith('001') and [norm_nodag(x) for x in toks[:4]] == [norm_nodag(x) for x in BISM]:
         toks = toks[4:]
     return toks
 

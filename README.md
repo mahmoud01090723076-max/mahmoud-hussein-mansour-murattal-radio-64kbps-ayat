@@ -65,7 +65,7 @@
 
 وفحص الذيل يقابل آخر 2.5 ثانية من الملف بالجزء الأصلي. وإذا كان ذيل الملف سكوتًا لم تجد النافذة ما تتشبث به فأعادت رقمًا ليس ارتباطًا: أعادت على `026040` 55.275، وأعادت على `024060`، وهو ملف صحيح معروف، 0.998. فحيث يكون الذيل سكوتًا يُقاس الملف كله لا ذيله، وقد قيس `026040` كذلك فجاء 0.996 وانتهى في منتصف السكوت المذكور. وهذا نظير ما سُجّل في نافذة الأربع ثوانٍ: الأداة تُثبت ضيق ما تقيسه، ونافذة قصيرة على ذيل ساكن لا تُثبت شيئًا.
 
-**جداول المدى (018 و019 و020).** في `work/spans_018.json` و`work/spans_019.json` و`work/spans_020.json` صفٌّ لكل ملف من السور الثلاث في النسختين: موضعه في الجزء الأصلي (`start_s` و`dur_s` و`end_s`)، ومعامل الارتباط المتقاطع المطبَّع مع الجزء في كل نسخة (`cc_128k` و`cc_64k`)، وهل النسختان متطابقتان في العيّنة، ومقدار التداخل أو الفراغ عند كل حدّ ومستواه المقيس. الأداة ارتباط متقاطع مطبَّع على 16 كيلوهرتز أحادي، والبحث متتابع من نهاية الملف السابق. وهي تُثبت أن الملف هو نفس المقطع من نفس الجزء وأن طرفيه محدَّدان إلى عيّنة واحدة؛ ولا تُثبت أن الكلمات صحيحة، ولا أن الحدّ وقع في السكوت الصحيح، لأن الملف المقطوع متأخرًا بكلمة يبقى هو نفس المقطع لكنه يبدأ متأخرًا، وهذا لا يراه الارتباط بل تراه قراءة الكلمات. أدنى ارتباط في السور الثلاث 0.9960، والنسختان متطابقتان في العيّنة في 346 ملفًا من 346. وقراءة الكلمات لهذه الملفات في `work/reads_018_020.json`، ومعدّل قبولها الخاطئ 16 من 343 (4.7%)، وهو مسجَّل في الملفين لا في هذا السطر وحده.
+**جداول المدى (018 و019 و020).** في `work/spans_018.json` و`work/spans_019.json` و`work/spans_020.json` صفٌّ لكل ملف من السور الثلاث في النسختين: موضعه في الجزء الأصلي (`start_s` و`dur_s` و`end_s`)، ومعامل الارتباط المتقاطع المطبَّع مع الجزء في كل نسخة (`cc_128k` و`cc_64k`)، وهل النسختان متطابقتان في العيّنة، ومقدار التداخل أو الفراغ عند كل حدّ ومستواه المقيس. الأداة ارتباط متقاطع مطبَّع على 16 كيلوهرتز أحادي، والبحث متتابع من نهاية الملف السابق. وهي تُثبت أن الملف هو نفس المقطع من نفس الجزء وأن طرفيه محدَّدان إلى عيّنة واحدة؛ ولا تُثبت أن الكلمات صحيحة، ولا أن الحدّ وقع في السكوت الصحيح، لأن الملف المقطوع متأخرًا بكلمة يبقى هو نفس المقطع لكنه يبدأ متأخرًا، وهذا لا يراه الارتباط بل تراه قراءة الكلمات. أدنى ارتباط في السور الثلاث 0.9960، والنسختان متطابقتان في العيّنة في 346 ملفًا من 346. وقراءة الكلمات لهذه الملفات في `work/reads_018_020.json`، وأما مقدار تساهل الفحص فلا يُقال نسبةً بل: 13 صفًّا من 340 لا يفترق عن الآية التالية بهذا الفحص، و3 منها يقوم على كلمة حدٍّ في الآية التالية من ثلاثة أحرف أو أقل (019059 و019066 و019093)، وهو الضعف نفسه الذي حلّته بوابة الحدّ بحدّ ثلاثة أحرف. والمقياس في `work/falsepass_018_020.json`.
 
 **صيغة الختام عند نهايات الأجزاء.** قيست في ثلاثة أجزاء (29 و30 و31): بعد آخر ملف آية في الجزء يبقى في التسجيل 4.645 و4.359 و4.183 ثانية من صوت مسموع (جذر متوسط المربع 0.054 و0.052 و0.036، والذروة 0.34 و0.35 و0.22) لا يحملها أي ملف مُسلَّم. وهي «صدق الله العظيم» التي يحذفها البناء بالاتفاق، فطولها من 4.2 إلى 4.6 ثانية وموضعها بعد آخر آية في كل جزء. ذُكرت بالقياس لا بالافتراض، حتى لا يعدّها من يجدها لاحقًا ثقبًا في التقطيع.
 
@@ -135,6 +135,69 @@ Every read in this build records its instrument string, and a row read with a di
 `faster-whisper 1.2.1, model small, int8, CPU, language ar, beam 1, word_timestamps on, vad_filter off passed explicitly, unpadded, one whole-file read per delivered file.`
 
 Medium and large do not fit on these boxes: medium int8 runs out of memory at about 2 GB, so reaching for a bigger model loses the box and not only the run. The 018-020 certified sample predates this line and its string is recorded in `work/graded_wf_018_019_020.json`, including the two deviations it carries (vad_filter left at its default, and non-default no-speech and log-probability thresholds).
+
+## تحقق الأطراف: السورتان 003 و004 (النسخة 128k)
+
+# Edge verification, surahs 003 and 004 (128k edition)
+
+Reads only. No delivered file was changed, re-cut, replaced or re-measured because of an
+edge finding. An edge mismatch here is a record of what the reader heard; it is not a
+repair list.
+
+## Instrument
+
+faster-whisper 1.2.1, model small, int8, CPU, language ar, beam 1, word_timestamps=True,
+vad_filter=False passed explicitly, unpadded, one whole-file read per delivered file.
+The 64k edition was not read: it is a re-encode of the same cut, so it carries the same
+boundaries and one edition answers the question for both.
+
+Reference: tools/text_tokens.json, sha256
+8a864b98d0aee618f1623e8bd95998b242183b793b87314c6eb7e353e002fb4c (987,774 bytes), the
+committed file generated with --dagger-alif. Do not grade against a token list built
+without it: the dagger alef is deleted there rather than converted, and the words lose a
+letter the recogniser actually says.
+
+Normalisation of the reference: dagger alef U+0670 to alef first, then harakat
+U+064B-0652, Quranic marks U+0653-0655 and tatweel U+0640 stripped; أإآٱ to ا, ى to ي,
+ة to ه, ؤ to و, ئ to ي; then only U+0621-064A is kept, so spaces, punctuation and digits
+go and the hamza stays as a letter.
+
+## Grading classes
+
+README rules 110-115 adopted verbatim (keep the token list; imla'i last word; opening-word
+fusion; muqatta'at as letter names; recogniser punctuation; a short count defaults to the
+read), plus rule 127, the opening-word split where an opening hamza is rendered as هل and
+the word breaks (003023 "هل لم ترى" for ألم ترى), plus one further named instance: the
+definite article the recogniser adds at a last edge (003031 الرحيم for رحيم).
+
+## Adjudication
+
+A real defect is a word missing from a file that turns up at the head of the NEXT file,
+allowing that head to be a recognised split or fusion of its own reference word. Anything
+else, a wrong word, a garbled token, a fused pair, a count one or two off, is about the
+reader. A head finding is checked against the previous file's tail: if that file ends on
+its own last word, the opening was not stolen from it.
+
+## False-pass rate of the scorer
+
+The whole sample is scored a second time against the NEXT ayah's reference. That measures
+how loose the scorer is, not how clean the audio is. It is reported beside the pass count
+and it is the number that decides whether the pass count means anything.
+
+## Stated limit: the edge test does not cover the hamza or a final weak letter
+
+The committed reference folds both — شيء is stored as شي and السماء as السما — so an
+audio that drops a hamza or a final weak letter passes against this reference exactly as a
+correct one does. A high pass rate on this test is not evidence that those letters are
+present in the audio, and it should not be read as if it were. The reference is left as it
+is: consistency with every other row graded on 8a864b98 is worth more than any single ayah.
+
+## What the false-pass figure means
+
+It is not "N percent false pass". It is: of the rows read, this many are not distinguishable
+from the next ayah by this test, and this many of those turn on a next-ayah edge word of
+three letters or fewer, which is the same weak-edge problem the seam screen has to solve
+with a three-letter floor.
 
 ## القاعدة 122: عقوبة الكلمة الأخيرة، بشرطها
 

@@ -19,6 +19,13 @@ ROOT = os.environ.get('SPANROOT', '/tmp/w13')
 DIAC = re.compile(r'[\u0610-\u061A\u064B-\u065F\u0653-\u0655\u0670\u06D6-\u06ED\u0640]')
 MUSKIL = {'019001', '020001'}
 BISM = ['بسم', 'الله', 'الرحمن', 'الرحيم']
+
+
+def norm_nodag(w):
+    """the basmala comparison drops the dagger alef entirely. The reference writes الرحمن with a
+    superscript alef, so the converting fold reads الرحمان and the four-token test stops matching,
+    which makes every surah-opening file look one edge wrong."""
+    return norm(w.replace('\u0670', ''))
 FINAL = set('اهيءو')
 
 
@@ -104,7 +111,7 @@ def expected(name, ref):
     if not t:
         return None
     toks = [x for x in t.split() if norm(x)]
-    if name.endswith('001') and [norm(x) for x in toks[:4]] == [norm(x) for x in BISM]:
+    if name.endswith('001') and [norm_nodag(x) for x in toks[:4]] == [norm_nodag(x) for x in BISM]:
         toks = toks[4:]
     return toks
 
