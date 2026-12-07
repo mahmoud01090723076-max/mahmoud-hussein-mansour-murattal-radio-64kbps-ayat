@@ -1,0 +1,6093 @@
+{
+ "block": "038-043 word-level reads, run by w12, committed by w13",
+ "instrument": {
+  "asr": "faster-whisper 'small' (CTranslate2, compute_type int8, cpu_threads 4)",
+  "language": "ar",
+  "beam_size": 5,
+  "condition_on_previous_text": false,
+  "vad_filter": false,
+  "word_timestamps": true,
+  "windowing": "whole file, unpadded; each mp3 decoded to 16 kHz mono by ffmpeg before transcription",
+  "scorer": "expected words from api.alquran.cloud refs (ref_NNN.json, data.ayahs[].text), normalised (diacritics and tatweel stripped, alef/ya/ta-marbuta folded); greedy in-order match against the heard token list with a 4-token lookahead; a word is flagged when the best fuzzy ratio in that window is below 0.75",
+  "false_pass_rate": "not measured"
+ },
+ "method": "faster-whisper small (CTranslate2, compute_type int8, cpu_threads 4), language ar, beam_size 5, condition_on_previous_text False, vad_filter False, word_timestamps True, whole file unpadded, each mp3 decoded to 16 kHz mono by ffmpeg. Scorer: expected words from api.alquran.cloud, normalised (diacritics and tatweel stripped, alef/ya/ta-marbuta folded), greedy in-order match with a 4-token lookahead, a word flagged when the best fuzzy ratio in the window is below 0.75. FALSE-PASS RATE: NOT MEASURED - w12 has no control set for this scorer, and the honest record is \"not measured\", not an estimate. What it can say is that the scorer has produced false NEGATIVES rather than false positives in its hands: the element drops at 042030 and 042034 were flagged at ratio 0.00. Its ASR token times jitter by about 0.25 s, so they identify which silence a token sits in, never where inside it; no start_s, dur_s or end_s in this table comes from a read. Every span column here is w12's own cross-correlation table, work/spans_042_043.json, merged onto the rows for 042 and 043; 038 and 039 have no span rows in any repo, so their span columns are absent, not null.",
+ "pinned": "sha1_12_in_repo_now is the file as it stands in the repo at the commit carrying this table, computed on this box; w12 read its own disk copy, so the hash identifies the current bytes and does not prove they are the bytes that were read. Key rows by file name and check the hash before reusing a row.",
+ "complete": false,
+ "complete_scope": "038-043 only, and partial per edition: 038 and 039 read at 128 kbps only, 042 and 043 at 64 kbps only",
+ "coverage": {
+  "note": "two of the four edition-pairs in this range are on disk; the other two are still running on a single-core box at about 6 s per file and will follow in a second file",
+  "present": {
+   "038+039 @ 128kbps": 165,
+   "042+043 @ 64kbps": 144
+  },
+  "outstanding": {
+   "042+043 @ 128kbps": "in progress",
+   "038+039 @ 64kbps": "not started"
+  }
+ },
+ "surahs": [
+  "038",
+  "039",
+  "042",
+  "043"
+ ],
+ "rows_per_edition": {
+  "128kbps": 165,
+  "64kbps": 144
+ },
+ "flag_totals": {
+  "128kbps": 116,
+  "64kbps": 60
+ },
+ "rows": [
+  {
+   "file": "038000",
+   "n_expected_words": 1,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "2c7628a24a00",
+    "first_heard_token": "بسم",
+    "last_heard_token": "الرحيم",
+    "tokens_heard": 4,
+    "flags": [
+     {
+      "exp": "بسماللهالرحمنالرحيم",
+      "best": 0.48,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": [
+     "بسم",
+     "الله",
+     "الرحمن",
+     "الرحيم"
+    ]
+   }
+  },
+  {
+   "file": "038001",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "8b221667a4ce",
+    "first_heard_token": "صاد",
+    "last_heard_token": "بالذكر",
+    "tokens_heard": 3,
+    "flags": [
+     {
+      "exp": "ص",
+      "best": 0.5,
+      "at": 0
+     },
+     {
+      "exp": "ذي",
+      "best": 0.25,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038002",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "1fc2bad30bdd",
+    "first_heard_token": "بل",
+    "last_heard_token": "وشقاق",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038003",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "9f5017e06750",
+    "first_heard_token": "كم",
+    "last_heard_token": "مناص",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038004",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "e91e6c53f75a",
+    "first_heard_token": "وعجب",
+    "last_heard_token": "كذاب",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "منذر",
+      "best": 0.67,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038005",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "fa532ec14052",
+    "first_heard_token": "اجعل",
+    "last_heard_token": "نجاب",
+    "tokens_heard": 8,
+    "flags": [
+     {
+      "exp": "وحدا",
+      "best": 0.67,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038006",
+   "n_expected_words": 12,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ab55d1e975aa",
+    "first_heard_token": "واطلق",
+    "last_heard_token": "يراد",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038007",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "d684c67cb4a1",
+    "first_heard_token": "ما",
+    "last_heard_token": "اختلاق",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038008",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "a7d74449d45f",
+    "first_heard_token": "انزل",
+    "last_heard_token": "عذاب",
+    "tokens_heard": 15,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038009",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "b7d60c45c3de",
+    "first_heard_token": "ام",
+    "last_heard_token": "الوهاب",
+    "tokens_heard": 7,
+    "flags": [
+     {
+      "exp": "خزاين",
+      "best": 0.67,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038010",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "8aeee3875ee1",
+    "first_heard_token": "ام",
+    "last_heard_token": "الاسباب",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038011",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "938e808c8453",
+    "first_heard_token": "جند",
+    "last_heard_token": "الاحزاب",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038012",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "61146acd8f5a",
+    "first_heard_token": "كذبت",
+    "last_heard_token": "ذلاوتاد",
+    "tokens_heard": 7,
+    "flags": [
+     {
+      "exp": "ذو",
+      "best": 0.44,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038013",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "6aa28add368d",
+    "first_heard_token": "وثمود",
+    "last_heard_token": "الاحزاب",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038014",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "76a9bfa2b0ec",
+    "first_heard_token": "ان",
+    "last_heard_token": "عقاب",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038015",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "27f093f31bec",
+    "first_heard_token": "وما",
+    "last_heard_token": "فواق",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038016",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "e504b42758f2",
+    "first_heard_token": "وقالوا",
+    "last_heard_token": "الحساب",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038017",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0e78ccaf3e7e",
+    "first_heard_token": "اصبر",
+    "last_heard_token": "اواب",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038018",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "8d0ff84ab666",
+    "first_heard_token": "اننا",
+    "last_heard_token": "والاشراق",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038019",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "e72bca102ede",
+    "first_heard_token": "والطهري",
+    "last_heard_token": "اواب",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038020",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "6d3ae956d022",
+    "first_heard_token": "وشددنا",
+    "last_heard_token": "الخطاب",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038021",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "98a438dbc3fb",
+    "first_heard_token": "و",
+    "last_heard_token": "المحراب",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038022",
+   "n_expected_words": 23,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "a3c4809cf500",
+    "first_heard_token": "اذ",
+    "last_heard_token": "الصراط",
+    "tokens_heard": 23,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038023",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "33acf92678c9",
+    "first_heard_token": "ان",
+    "last_heard_token": "الخطاب",
+    "tokens_heard": 15,
+    "flags": [
+     {
+      "exp": "تسع",
+      "best": 0.67,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038024",
+   "n_expected_words": 32,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ffd77127e7ef",
+    "first_heard_token": "قال",
+    "last_heard_token": "واناب",
+    "tokens_heard": 33,
+    "flags": [
+     {
+      "exp": "ليبغي",
+      "best": 0.6,
+      "at": 11
+     },
+     {
+      "exp": "انما",
+      "best": 0.67,
+      "at": 25
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038025",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "5a83c4a416a3",
+    "first_heard_token": "فغفرنا",
+    "last_heard_token": "ماب",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038026",
+   "n_expected_words": 30,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "8f0ca60acd37",
+    "first_heard_token": "يا",
+    "last_heard_token": "الحساب",
+    "tokens_heard": 31,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038027",
+   "n_expected_words": 16,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "107dcaf9f18e",
+    "first_heard_token": "وما",
+    "last_heard_token": "النار",
+    "tokens_heard": 16,
+    "flags": [
+     {
+      "exp": "بطلا",
+      "best": 0.67,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038028",
+   "n_expected_words": 13,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c55dbd5aa301",
+    "first_heard_token": "ام",
+    "last_heard_token": "كالفجار",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038029",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "92ef79742955",
+    "first_heard_token": "كتاب",
+    "last_heard_token": "الالباب",
+    "tokens_heard": 8,
+    "flags": [
+     {
+      "exp": "اولوا",
+      "best": 0.5,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038030",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "df9a55853cf1",
+    "first_heard_token": "ووهبنا",
+    "last_heard_token": "اواب",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038031",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "5e56c98492c6",
+    "first_heard_token": "اذ",
+    "last_heard_token": "الجياد",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038032",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c757a040161d",
+    "first_heard_token": "فقال",
+    "last_heard_token": "بالحجاب",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038033",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "3f373369082b",
+    "first_heard_token": "قدوها",
+    "last_heard_token": "والاعناق",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038034",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "edad66db9156",
+    "first_heard_token": "ولقل",
+    "last_heard_token": "اناب",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "فتنا",
+      "best": 0.67,
+      "at": 1
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038035",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "979209fca929",
+    "first_heard_token": "قال",
+    "last_heard_token": "الوهاب",
+    "tokens_heard": 14,
+    "flags": [
+     {
+      "exp": "لي",
+      "best": 0.5,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038036",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "4afcc6f70b23",
+    "first_heard_token": "فسخرنا",
+    "last_heard_token": "اصاب",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038037",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ee534d998813",
+    "first_heard_token": "والشيطين",
+    "last_heard_token": "وغوارص",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038038",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "92af921ebb3f",
+    "first_heard_token": "واخرين",
+    "last_heard_token": "الاصفاد",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038039",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "60ac2d077ebc",
+    "first_heard_token": "هذا",
+    "last_heard_token": "حساب",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038040",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "7ba3371c943a",
+    "first_heard_token": "وان",
+    "last_heard_token": "ماب",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038041",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bf0ea2bb31b7",
+    "first_heard_token": "واذكر",
+    "last_heard_token": "وعذاب",
+    "tokens_heard": 11,
+    "flags": [
+     {
+      "exp": "نادي",
+      "best": 0.57,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038042",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "2f995b03eb74",
+    "first_heard_token": "اركض",
+    "last_heard_token": "وشراب",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038043",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "8ee5eec0eeb2",
+    "first_heard_token": "ووهبنا",
+    "last_heard_token": "الالباب",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038044",
+   "n_expected_words": 14,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "4a742552b1c7",
+    "first_heard_token": "وخذ",
+    "last_heard_token": "اواب",
+    "tokens_heard": 14,
+    "flags": [
+     {
+      "exp": "ضغثا",
+      "best": 0.5,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038045",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "d8f0411c5b84",
+    "first_heard_token": "واذكر",
+    "last_heard_token": "والابصار",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038046",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "1aaa6e743d53",
+    "first_heard_token": "ان",
+    "last_heard_token": "الدار",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038047",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "4e4a5363403e",
+    "first_heard_token": "وانهم",
+    "last_heard_token": "الاخيار",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038048",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0b9d56c6ed14",
+    "first_heard_token": "وذكر",
+    "last_heard_token": "الاخيار",
+    "tokens_heard": 8,
+    "flags": [
+     {
+      "exp": "اسمعيل",
+      "best": 0.6,
+      "at": 1
+     },
+     {
+      "exp": "وذا",
+      "best": 0.44,
+      "at": 4
+     },
+     {
+      "exp": "الكفل",
+      "best": 0.73,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038049",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "702ee76c1564",
+    "first_heard_token": "هذا",
+    "last_heard_token": "ماب",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038050",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "e7cca41f803c",
+    "first_heard_token": "جنات",
+    "last_heard_token": "الابواب",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038051",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "cd8b6000690d",
+    "first_heard_token": "متكيين",
+    "last_heard_token": "وشراب",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038052",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "1a682e72d7ad",
+    "first_heard_token": "واندهم",
+    "last_heard_token": "اتراب",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038053",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "4eaa4706aeea",
+    "first_heard_token": "هذا",
+    "last_heard_token": "الحساب",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038054",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "1c974222f098",
+    "first_heard_token": "ان",
+    "last_heard_token": "نفاد",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038055",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "5fa94e730ac4",
+    "first_heard_token": "هذا",
+    "last_heard_token": "ماب",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038056",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "83f791f5213a",
+    "first_heard_token": "جهنما",
+    "last_heard_token": "المهاد",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038057",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "82b5734218ef",
+    "first_heard_token": "هذا",
+    "last_heard_token": "وغساق",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038058",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0c348c30e0b7",
+    "first_heard_token": "واخر",
+    "last_heard_token": "ازواد",
+    "tokens_heard": 4,
+    "flags": [
+     {
+      "exp": "ازوج",
+      "best": 0.67,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": [
+     "ازواد"
+    ]
+   }
+  },
+  {
+   "file": "038059",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "8d0e1fc26d2f",
+    "first_heard_token": "هذا",
+    "last_heard_token": "النار",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "مقتحم",
+      "best": 0.67,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038060",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bc1fdb246ea7",
+    "first_heard_token": "قالوا",
+    "last_heard_token": "القرار",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038061",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0c0269bc11f6",
+    "first_heard_token": "قالوا",
+    "last_heard_token": "النار",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038062",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "f0046b4be6a5",
+    "first_heard_token": "وقالوا",
+    "last_heard_token": "الاشرار",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "نري",
+      "best": 0.44,
+      "at": 4
+     },
+     {
+      "exp": "رجالا",
+      "best": 0.55,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038063",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "e4cad90e39c9",
+    "first_heard_token": "اتخذناهم",
+    "last_heard_token": "الابصار",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038064",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "07c78c72ff30",
+    "first_heard_token": "ان",
+    "last_heard_token": "النار",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038065",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bc81e68f3f66",
+    "first_heard_token": "قل",
+    "last_heard_token": "القهار",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038066",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "12a0224dd6c3",
+    "first_heard_token": "رب",
+    "last_heard_token": "الغفار",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038067",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "dcd1e348da25",
+    "first_heard_token": "قل",
+    "last_heard_token": "غيب",
+    "tokens_heard": 4,
+    "flags": [
+     {
+      "exp": "نبوا",
+      "best": 0.67,
+      "at": 2
+     },
+     {
+      "exp": "عظيم",
+      "best": 0.29,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": [
+     "نبانا",
+     "غيب"
+    ]
+   }
+  },
+  {
+   "file": "038068",
+   "n_expected_words": 3,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c2ef662859b2",
+    "first_heard_token": "انتم",
+    "last_heard_token": "عرضون",
+    "tokens_heard": 3,
+    "flags": [
+     {
+      "exp": "عنه",
+      "best": 0.57,
+      "at": 1
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038069",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "8ba923aa5936",
+    "first_heard_token": "ما",
+    "last_heard_token": "يختصمون",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038070",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "2810be59a657",
+    "first_heard_token": "ايوحي",
+    "last_heard_token": "مبين",
+    "tokens_heard": 7,
+    "flags": [
+     {
+      "exp": "ان",
+      "best": 0.67,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038071",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "f457e91edd57",
+    "first_heard_token": "اذ",
+    "last_heard_token": "منطين",
+    "tokens_heard": 8,
+    "flags": [
+     {
+      "exp": "من",
+      "best": 0.57,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038072",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "b3aac1d4b795",
+    "first_heard_token": "فاذا",
+    "last_heard_token": "ساجدين",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "فقعوا",
+      "best": 0.67,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038073",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c06d1f68cf97",
+    "first_heard_token": "فسجد",
+    "last_heard_token": "اجمعون",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038074",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ce38a65131eb",
+    "first_heard_token": "الا",
+    "last_heard_token": "الكافرين",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038075",
+   "n_expected_words": 14,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "915c291c80a5",
+    "first_heard_token": "قال",
+    "last_heard_token": "العالين",
+    "tokens_heard": 15,
+    "flags": [
+     {
+      "exp": "يابليس",
+      "best": 0.6,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038076",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "d212b70afb91",
+    "first_heard_token": "قال",
+    "last_heard_token": "منطين",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "من",
+      "best": 0.57,
+      "at": 8
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038077",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "647e89a72d90",
+    "first_heard_token": "قال",
+    "last_heard_token": "رجيم",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038078",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "1c669e7744c1",
+    "first_heard_token": "وان",
+    "last_heard_token": "الدين",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038079",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "a241f4fe05f3",
+    "first_heard_token": "قال",
+    "last_heard_token": "يبعثون",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038080",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ee7c6b7065b9",
+    "first_heard_token": "قال",
+    "last_heard_token": "الموظرين",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038081",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "60272c083865",
+    "first_heard_token": "الي",
+    "last_heard_token": "المعلوم",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038082",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "a076e5c2615f",
+    "first_heard_token": "قال",
+    "last_heard_token": "اجمعين",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038083",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c75be0f3be78",
+    "first_heard_token": "الا",
+    "last_heard_token": "المخلصين",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038084",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "b7bf2efcc7ca",
+    "first_heard_token": "قال",
+    "last_heard_token": "اقول",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038085",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c6fb21449e9e",
+    "first_heard_token": "لام",
+    "last_heard_token": "ارمعين",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "لاملان",
+      "best": 0.67,
+      "at": 0
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038086",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "1a91aa55492b",
+    "first_heard_token": "قل",
+    "last_heard_token": "المتكلفين",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038087",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "d32bdd36b9f2",
+    "first_heard_token": "ان",
+    "last_heard_token": "للعالمين",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "038088",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "26490333b852",
+    "first_heard_token": "ولتعلمن",
+    "last_heard_token": "حين",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039000",
+   "n_expected_words": 1,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "beff0febdb04",
+    "first_heard_token": "بسم",
+    "last_heard_token": "الرحيم",
+    "tokens_heard": 4,
+    "flags": [
+     {
+      "exp": "بسماللهالرحمنالرحيم",
+      "best": 0.48,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": [
+     "بسم",
+     "الله",
+     "الرحمن",
+     "الرحيم"
+    ]
+   }
+  },
+  {
+   "file": "039001",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "920dd5ff8010",
+    "first_heard_token": "تنزيل",
+    "last_heard_token": "الحكيم",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039002",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "de9442d531a4",
+    "first_heard_token": "ان",
+    "last_heard_token": "الدين",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039003",
+   "n_expected_words": 33,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "7d1d7befb386",
+    "first_heard_token": "الال",
+    "last_heard_token": "كفار",
+    "tokens_heard": 31,
+    "flags": [
+     {
+      "exp": "ما",
+      "best": 0.5,
+      "at": 23
+     },
+     {
+      "exp": "هم",
+      "best": 0.33,
+      "at": 24
+     },
+     {
+      "exp": "فيه",
+      "best": 0.29,
+      "at": 24
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039004",
+   "n_expected_words": 16,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "509d8c59935a",
+    "first_heard_token": "لو",
+    "last_heard_token": "القهار",
+    "tokens_heard": 16,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039005",
+   "n_expected_words": 23,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "09b6a2cf0cd7",
+    "first_heard_token": "خلق",
+    "last_heard_token": "الغفار",
+    "tokens_heard": 23,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039006",
+   "n_expected_words": 36,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "61a352358e15",
+    "first_heard_token": "خلقكم",
+    "last_heard_token": "تصرفون",
+    "tokens_heard": 36,
+    "flags": [
+     {
+      "exp": "ازوج",
+      "best": 0.67,
+      "at": 13
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039007",
+   "n_expected_words": 31,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "9aab3d18f614",
+    "first_heard_token": "ان",
+    "last_heard_token": "الصدور",
+    "tokens_heard": 30,
+    "flags": [
+     {
+      "exp": "كنتم",
+      "best": 0.67,
+      "at": 25
+     },
+     {
+      "exp": "تعملون",
+      "best": 0.25,
+      "at": 25
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039008",
+   "n_expected_words": 34,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0bb055603a4e",
+    "first_heard_token": "واذا",
+    "last_heard_token": "النار",
+    "tokens_heard": 34,
+    "flags": [
+     {
+      "exp": "دعا",
+      "best": 0.67,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039009",
+   "n_expected_words": 24,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "adf057284bae",
+    "first_heard_token": "اما",
+    "last_heard_token": "لكم",
+    "tokens_heard": 26,
+    "flags": [
+     {
+      "exp": "امن",
+      "best": 0.67,
+      "at": 0
+     },
+     {
+      "exp": "قنت",
+      "best": 0.57,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": [
+     "شكرا",
+     "لكم"
+    ]
+   }
+  },
+  {
+   "file": "039010",
+   "n_expected_words": 21,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "adbf95a21253",
+    "first_heard_token": "قل",
+    "last_heard_token": "حساب",
+    "tokens_heard": 21,
+    "flags": [
+     {
+      "exp": "يوفي",
+      "best": 0.46,
+      "at": 17
+     },
+     {
+      "exp": "الصبرون",
+      "best": 0.62,
+      "at": 17
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039011",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "fb3925df1b82",
+    "first_heard_token": "قل",
+    "last_heard_token": "الدين",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "امرت",
+      "best": 0.25,
+      "at": 4
+     },
+     {
+      "exp": "ان",
+      "best": 0.33,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039012",
+   "n_expected_words": 5,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "1461eeb238f4",
+    "first_heard_token": "وامرت",
+    "last_heard_token": "المسلمين",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039013",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "f8cf71daec11",
+    "first_heard_token": "قل",
+    "last_heard_token": "نظيم",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039014",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0abaebde53d7",
+    "first_heard_token": "قل",
+    "last_heard_token": "ديني",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039015",
+   "n_expected_words": 19,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "30be92077e80",
+    "first_heard_token": "فعبدوا",
+    "last_heard_token": "المبين",
+    "tokens_heard": 19,
+    "flags": [
+     {
+      "exp": "الا",
+      "best": 0.6,
+      "at": 17
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039016",
+   "n_expected_words": 16,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "76738044afba",
+    "first_heard_token": "لهم",
+    "last_heard_token": "فاتقون",
+    "tokens_heard": 17,
+    "flags": [
+     {
+      "exp": "يعباد",
+      "best": 0.18,
+      "at": 16
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039017",
+   "n_expected_words": 12,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c66bf7079a54",
+    "first_heard_token": "والذين",
+    "last_heard_token": "عباد",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039018",
+   "n_expected_words": 13,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "50af30ff40b5",
+    "first_heard_token": "الذين",
+    "last_heard_token": "الالباب",
+    "tokens_heard": 14,
+    "flags": [
+     {
+      "exp": "هديهم",
+      "best": 0.57,
+      "at": 8
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039019",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bafcb43f6587",
+    "first_heard_token": "اف",
+    "last_heard_token": "النار",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "افمن",
+      "best": 0.67,
+      "at": 0
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039020",
+   "n_expected_words": 20,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "d7ce52fda0be",
+    "first_heard_token": "لكن",
+    "last_heard_token": "المياد",
+    "tokens_heard": 20,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039021",
+   "n_expected_words": 31,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "aa955d154805",
+    "first_heard_token": "هل",
+    "last_heard_token": "الالباب",
+    "tokens_heard": 36,
+    "flags": [
+     {
+      "exp": "يجعله",
+      "best": 0.44,
+      "at": 24
+     },
+     {
+      "exp": "حطما",
+      "best": 0.44,
+      "at": 26
+     },
+     {
+      "exp": "ان",
+      "best": 0.29,
+      "at": 25
+     },
+     {
+      "exp": "في",
+      "best": 0.33,
+      "at": 24
+     },
+     {
+      "exp": "ذلك",
+      "best": 0,
+      "at": null
+     },
+     {
+      "exp": "لذكري",
+      "best": 0.22,
+      "at": 24
+     },
+     {
+      "exp": "لاولي",
+      "best": 0.22,
+      "at": 24
+     },
+     {
+      "exp": "الالبب",
+      "best": 0.18,
+      "at": 25
+     }
+    ],
+    "extra_after_ayah": [
+     "يهيج",
+     "فتراه",
+     "مصفرا",
+     "ثم",
+     "يجعله",
+     "حطاما",
+     "ان",
+     "في",
+     "ذلك",
+     "لذكري"
+    ]
+   }
+  },
+  {
+   "file": "039022",
+   "n_expected_words": 20,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "e125570d2fe7",
+    "first_heard_token": "افما",
+    "last_heard_token": "مبين",
+    "tokens_heard": 20,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039023",
+   "n_expected_words": 34,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0095dfe1c7bc",
+    "first_heard_token": "الله",
+    "last_heard_token": "هاد",
+    "tokens_heard": 35,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039024",
+   "n_expected_words": 13,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "5ffd11a5edcd",
+    "first_heard_token": "افما",
+    "last_heard_token": "تكسبون",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039025",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bac928b8f919",
+    "first_heard_token": "كذب",
+    "last_heard_token": "يشعرون",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039026",
+   "n_expected_words": 12,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0ea08b6d7016",
+    "first_heard_token": "فاذاقهم",
+    "last_heard_token": "يعلمون",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039027",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "86c739dd27ef",
+    "first_heard_token": "ولقد",
+    "last_heard_token": "يتذكرون",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039028",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "cc0433398d8e",
+    "first_heard_token": "قرانا",
+    "last_heard_token": "يتقون",
+    "tokens_heard": 7,
+    "flags": [
+     {
+      "exp": "عوج",
+      "best": 0.29,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039029",
+   "n_expected_words": 19,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "4434cee8657e",
+    "first_heard_token": "ضرب",
+    "last_heard_token": "يعلمون",
+    "tokens_heard": 19,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039030",
+   "n_expected_words": 4,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "516e586c6ac6",
+    "first_heard_token": "انك",
+    "last_heard_token": "ميتون",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039031",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c9079375b19d",
+    "first_heard_token": "ثم",
+    "last_heard_token": "تختصمون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039032",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "49ea44788d40",
+    "first_heard_token": "فمن",
+    "last_heard_token": "للكافرين",
+    "tokens_heard": 16,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039033",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "c89845f7c3c0",
+    "first_heard_token": "والذي",
+    "last_heard_token": "المتقون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039034",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "a38070effb9f",
+    "first_heard_token": "لهم",
+    "last_heard_token": "المحسنين",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039035",
+   "n_expected_words": 12,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ea08e8e306ca",
+    "first_heard_token": "ليكفر",
+    "last_heard_token": "يعملون",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "عملوا",
+      "best": 0.67,
+      "at": 5
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039036",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "92ba63f1acdb",
+    "first_heard_token": "اليس",
+    "last_heard_token": "هاد",
+    "tokens_heard": 15,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039037",
+   "n_expected_words": 12,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "055b6e8e75a9",
+    "first_heard_token": "ومن",
+    "last_heard_token": "انتقام",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039038",
+   "n_expected_words": 36,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "fcd02d520158",
+    "first_heard_token": "ولان",
+    "last_heard_token": "المتوكلون",
+    "tokens_heard": 22,
+    "flags": [
+     {
+      "exp": "قل",
+      "best": 0,
+      "at": null
+     },
+     {
+      "exp": "افرءيتم",
+      "best": 0.5,
+      "at": 8
+     },
+     {
+      "exp": "ما",
+      "best": 0.5,
+      "at": 10
+     },
+     {
+      "exp": "تدعون",
+      "best": 0.36,
+      "at": 11
+     },
+     {
+      "exp": "من",
+      "best": 0.25,
+      "at": 11
+     },
+     {
+      "exp": "دون",
+      "best": 0.44,
+      "at": 11
+     },
+     {
+      "exp": "الله",
+      "best": 0.33,
+      "at": 10
+     },
+     {
+      "exp": "ان",
+      "best": 0.5,
+      "at": 10
+     },
+     {
+      "exp": "الله",
+      "best": 0.33,
+      "at": 13
+     },
+     {
+      "exp": "بضر",
+      "best": 0.5,
+      "at": 12
+     },
+     {
+      "exp": "هن",
+      "best": 0.4,
+      "at": 14
+     },
+     {
+      "exp": "كشفت",
+      "best": 0.33,
+      "at": 14
+     },
+     {
+      "exp": "ضره",
+      "best": 0.5,
+      "at": 15
+     },
+     {
+      "exp": "او",
+      "best": 0.2,
+      "at": 14
+     },
+     {
+      "exp": "ارادني",
+      "best": 0.2,
+      "at": 17
+     },
+     {
+      "exp": "هل",
+      "best": 0.5,
+      "at": 16
+     },
+     {
+      "exp": "هن",
+      "best": 0.33,
+      "at": 18
+     },
+     {
+      "exp": "ممسكت",
+      "best": 0.22,
+      "at": 17
+     },
+     {
+      "exp": "رحمته",
+      "best": 0.22,
+      "at": 17
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039039",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "4f2fd6a8c5d9",
+    "first_heard_token": "قل",
+    "last_heard_token": "تعلمون",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "اعملوا",
+      "best": 0.6,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039040",
+   "n_expected_words": 8,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "af033221afd8",
+    "first_heard_token": "من",
+    "last_heard_token": "مقيم",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039041",
+   "n_expected_words": 18,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0cff6ea2b36d",
+    "first_heard_token": "انا",
+    "last_heard_token": "بوكيل",
+    "tokens_heard": 18,
+    "flags": [
+     {
+      "exp": "اهتدي",
+      "best": 0.73,
+      "at": 7
+     },
+     {
+      "exp": "ومن",
+      "best": 0.67,
+      "at": 9
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039042",
+   "n_expected_words": 26,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "2ccc9b3cc863",
+    "first_heard_token": "الله",
+    "last_heard_token": "يتفكرون",
+    "tokens_heard": 26,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039043",
+   "n_expected_words": 14,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "86437db460a0",
+    "first_heard_token": "ام",
+    "last_heard_token": "يعقلون",
+    "tokens_heard": 15,
+    "flags": [
+     {
+      "exp": "اولو",
+      "best": 0.67,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039044",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "d6aa48560294",
+    "first_heard_token": "قل",
+    "last_heard_token": "ترجعون",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039045",
+   "n_expected_words": 18,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "f4d2999c5411",
+    "first_heard_token": "واذا",
+    "last_heard_token": "يستبشرون",
+    "tokens_heard": 19,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039046",
+   "n_expected_words": 17,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "74b613d927eb",
+    "first_heard_token": "قل",
+    "last_heard_token": "يختلفون",
+    "tokens_heard": 17,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039047",
+   "n_expected_words": 25,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bc793a80214c",
+    "first_heard_token": "ولو",
+    "last_heard_token": "يحتسبون",
+    "tokens_heard": 24,
+    "flags": [
+     {
+      "exp": "وبدا",
+      "best": 0.55,
+      "at": 17
+     },
+     {
+      "exp": "لهم",
+      "best": 0.6,
+      "at": 17
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039048",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ebecb3eed947",
+    "first_heard_token": "وبدالهم",
+    "last_heard_token": "يستهزيون",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "وبدا",
+      "best": 0.73,
+      "at": 0
+     },
+     {
+      "exp": "لهم",
+      "best": 0.6,
+      "at": 0
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039049",
+   "n_expected_words": 22,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "077190862b44",
+    "first_heard_token": "فاذا",
+    "last_heard_token": "يعلمون",
+    "tokens_heard": 22,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039050",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "7a528cb5df08",
+    "first_heard_token": "قد",
+    "last_heard_token": "يكسبون",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039051",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ba3a5a709465",
+    "first_heard_token": "فاصابهم",
+    "last_heard_token": "بمعجزين",
+    "tokens_heard": 14,
+    "flags": [
+     {
+      "exp": "هم",
+      "best": 0.22,
+      "at": 13
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039052",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "0306a7b61eb3",
+    "first_heard_token": "هل",
+    "last_heard_token": "يومنون",
+    "tokens_heard": 16,
+    "flags": [
+     {
+      "exp": "اولم",
+      "best": 0.67,
+      "at": 1
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039053",
+   "n_expected_words": 20,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "5d8f122c7425",
+    "first_heard_token": "قل",
+    "last_heard_token": "الرحيم",
+    "tokens_heard": 21,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039054",
+   "n_expected_words": 13,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "81cf3aa95c70",
+    "first_heard_token": "وانيبوا",
+    "last_heard_token": "تنصرون",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039055",
+   "n_expected_words": 16,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "3ded99ed11f4",
+    "first_heard_token": "والتبعوا",
+    "last_heard_token": "تشعرون",
+    "tokens_heard": 16,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039056",
+   "n_expected_words": 14,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "7c0f719b189b",
+    "first_heard_token": "ان",
+    "last_heard_token": "الساخرين",
+    "tokens_heard": 15,
+    "flags": [
+     {
+      "exp": "يحسرتي",
+      "best": 0.6,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039057",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bac411a7fc8d",
+    "first_heard_token": "او",
+    "last_heard_token": "المتقين",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039058",
+   "n_expected_words": 12,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "d9d3e863d567",
+    "first_heard_token": "او",
+    "last_heard_token": "المحسنين",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039059",
+   "n_expected_words": 10,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "942fdb53e447",
+    "first_heard_token": "بلا",
+    "last_heard_token": "الكافرين",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "بلي",
+      "best": 0.67,
+      "at": 0
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039060",
+   "n_expected_words": 14,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "fa52d58de546",
+    "first_heard_token": "ويوم",
+    "last_heard_token": "للمتكبرين",
+    "tokens_heard": 14,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039061",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "51674d085d92",
+    "first_heard_token": "وينج",
+    "last_heard_token": "يحزنون",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039062",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "7abe4d907fb5",
+    "first_heard_token": "الله",
+    "last_heard_token": "وكيل",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039063",
+   "n_expected_words": 11,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "785c2100255f",
+    "first_heard_token": "له",
+    "last_heard_token": "الخاسرون",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039064",
+   "n_expected_words": 7,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "2078bc4dab0b",
+    "first_heard_token": "قل",
+    "last_heard_token": "الجاهلون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039065",
+   "n_expected_words": 14,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "3d8724794582",
+    "first_heard_token": "ولقد",
+    "last_heard_token": "الخاسرين",
+    "tokens_heard": 14,
+    "flags": [
+     {
+      "exp": "لين",
+      "best": 0.67,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039066",
+   "n_expected_words": 6,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "f3334581cd0c",
+    "first_heard_token": "بل",
+    "last_heard_token": "الشاكرين",
+    "tokens_heard": 6,
+    "flags": [
+     {
+      "exp": "وكن",
+      "best": 0.67,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039067",
+   "n_expected_words": 17,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "5d6c461f353a",
+    "first_heard_token": "وما",
+    "last_heard_token": "يشركون",
+    "tokens_heard": 18,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039068",
+   "n_expected_words": 22,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "ac243eab849c",
+    "first_heard_token": "ونفق",
+    "last_heard_token": "ياضرون",
+    "tokens_heard": 22,
+    "flags": [
+     {
+      "exp": "فصعق",
+      "best": 0.67,
+      "at": 3
+     },
+     {
+      "exp": "نفخ",
+      "best": 0.67,
+      "at": 15
+     },
+     {
+      "exp": "ينظرون",
+      "best": 0.67,
+      "at": 21
+     }
+    ],
+    "extra_after_ayah": [
+     "ياضرون"
+    ]
+   }
+  },
+  {
+   "file": "039069",
+   "n_expected_words": 15,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "93b1bd23d3d2",
+    "first_heard_token": "واشرقت",
+    "last_heard_token": "يظلمون",
+    "tokens_heard": 15,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039070",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "5dc7571cd807",
+    "first_heard_token": "ووفيت",
+    "last_heard_token": "يفعلون",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039071",
+   "n_expected_words": 34,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "f2b60c97f75c",
+    "first_heard_token": "وسيق",
+    "last_heard_token": "لكم",
+    "tokens_heard": 42,
+    "flags": [
+     {
+      "exp": "زمرا",
+      "best": 0.67,
+      "at": 5
+     },
+     {
+      "exp": "منكم",
+      "best": 0.29,
+      "at": 18
+     },
+     {
+      "exp": "يتلون",
+      "best": 0.25,
+      "at": 18
+     },
+     {
+      "exp": "عليكم",
+      "best": 0.5,
+      "at": 18
+     },
+     {
+      "exp": "ءايت",
+      "best": 0.29,
+      "at": 20
+     },
+     {
+      "exp": "ربكم",
+      "best": 0.29,
+      "at": 18
+     },
+     {
+      "exp": "وينذرونكم",
+      "best": 0.17,
+      "at": 18
+     },
+     {
+      "exp": "لقاء",
+      "best": 0.5,
+      "at": 17
+     },
+     {
+      "exp": "يومكم",
+      "best": 0.25,
+      "at": 18
+     },
+     {
+      "exp": "هذا",
+      "best": 0.44,
+      "at": 19
+     },
+     {
+      "exp": "قالوا",
+      "best": 0.67,
+      "at": 17
+     },
+     {
+      "exp": "بلي",
+      "best": 0.33,
+      "at": 18
+     },
+     {
+      "exp": "ولكن",
+      "best": 0.5,
+      "at": 17
+     },
+     {
+      "exp": "حقت",
+      "best": 0.29,
+      "at": 17
+     },
+     {
+      "exp": "كلمه",
+      "best": 0.57,
+      "at": 18
+     },
+     {
+      "exp": "العذاب",
+      "best": 0.44,
+      "at": 20
+     },
+     {
+      "exp": "علي",
+      "best": 0.33,
+      "at": 18
+     },
+     {
+      "exp": "الكفرين",
+      "best": 0.4,
+      "at": 20
+     }
+    ],
+    "extra_after_ayah": [
+     "وقال",
+     "لهم",
+     "خزنتها",
+     "الم",
+     "ياتكم",
+     "رسل",
+     "منكم",
+     "يتلون",
+     "عليكم",
+     "ايات"
+    ]
+   }
+  },
+  {
+   "file": "039072",
+   "n_expected_words": 9,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "36bfbf9c3f39",
+    "first_heard_token": "قيل",
+    "last_heard_token": "والمتكبرين",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "مثوي",
+      "best": 0.67,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039073",
+   "n_expected_words": 20,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "bf0f258c5605",
+    "first_heard_token": "وسيق",
+    "last_heard_token": "خالدين",
+    "tokens_heard": 20,
+    "flags": [
+     {
+      "exp": "الجنه",
+      "best": 0.6,
+      "at": 5
+     }
+    ],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039074",
+   "n_expected_words": 16,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "47a388d1420c",
+    "first_heard_token": "وقال",
+    "last_heard_token": "العاملين",
+    "tokens_heard": 16,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "039075",
+   "n_expected_words": 17,
+   "e128kbps": {
+    "sha1_12_in_repo_now": "23558c214a92",
+    "first_heard_token": "وتري",
+    "last_heard_token": "العالمين",
+    "tokens_heard": 17,
+    "flags": [],
+    "extra_after_ayah": []
+   }
+  },
+  {
+   "file": "042000",
+   "n_expected_words": 1,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c79ad8321504",
+    "first_heard_token": "بسم",
+    "last_heard_token": "الرحيم",
+    "tokens_heard": 4,
+    "flags": [
+     {
+      "exp": "بسماللهالرحمنالرحيم",
+      "best": 0.48,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": [
+     "بسم",
+     "الله",
+     "الرحمن",
+     "الرحيم"
+    ]
+   },
+   "master": "11356960",
+   "start_s": 399.45,
+   "dur_s": 4.35,
+   "end_s": 403.8,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042001",
+   "n_expected_words": 1,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "f66d5420df88",
+    "first_heard_token": "حاميم",
+    "last_heard_token": "حاميم",
+    "tokens_heard": 1,
+    "flags": [
+     {
+      "exp": "حم",
+      "best": 0.57,
+      "at": 0
+     }
+    ],
+    "extra_after_ayah": [
+     "حاميم"
+    ]
+   },
+   "master": "11356960",
+   "start_s": 403.8,
+   "dur_s": 4.7,
+   "end_s": 408.5,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042002",
+   "n_expected_words": 1,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4ffde1652a51",
+    "first_heard_token": "هينسين",
+    "last_heard_token": "قاب",
+    "tokens_heard": 2,
+    "flags": [
+     {
+      "exp": "عسق",
+      "best": 0.33,
+      "at": 1
+     }
+    ],
+    "extra_after_ayah": [
+     "هينسين",
+     "قاب"
+    ]
+   },
+   "master": "11356960",
+   "start_s": 408.5,
+   "dur_s": 9.705,
+   "end_s": 418.205,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042003",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "960c666c758e",
+    "first_heard_token": "كذلك",
+    "last_heard_token": "الحكيم",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "والي",
+      "best": 0.67,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 418.205,
+   "dur_s": 9.992,
+   "end_s": 428.197,
+   "cc_128k": 0.9983,
+   "cc_64k": 0.9968,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042004",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c778dbb9d4f4",
+    "first_heard_token": "لهما",
+    "last_heard_token": "العظيم",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "له",
+      "best": 0.67,
+      "at": 0
+     },
+     {
+      "exp": "السموت",
+      "best": 0.5,
+      "at": 8
+     },
+     {
+      "exp": "وما",
+      "best": 0.33,
+      "at": 6
+     },
+     {
+      "exp": "في",
+      "best": 0.29,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 428.197,
+   "dur_s": 9.491,
+   "end_s": 437.688,
+   "cc_128k": 0.9993,
+   "cc_64k": 0.9978,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042005",
+   "n_expected_words": 19,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "f10c15e7233e",
+    "first_heard_token": "تكادوا",
+    "last_heard_token": "الرحيم",
+    "tokens_heard": 19,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 437.688,
+   "dur_s": 25.772,
+   "end_s": 463.46,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042006",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "036c2d58bfb0",
+    "first_heard_token": "والذين",
+    "last_heard_token": "بوكيل",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 463.46,
+   "dur_s": 15.348,
+   "end_s": 478.808,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042007",
+   "n_expected_words": 22,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "9b64f1be1cf5",
+    "first_heard_token": "وكذلك",
+    "last_heard_token": "السعير",
+    "tokens_heard": 22,
+    "flags": [
+     {
+      "exp": "لا",
+      "best": 0.4,
+      "at": 13
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 478.808,
+   "dur_s": 25.185,
+   "end_s": 503.993,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042008",
+   "n_expected_words": 19,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a913492ed27e",
+    "first_heard_token": "ولو",
+    "last_heard_token": "نصير",
+    "tokens_heard": 18,
+    "flags": [
+     {
+      "exp": "ما",
+      "best": 0.57,
+      "at": 13
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 503.993,
+   "dur_s": 24.014,
+   "end_s": 528.007,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042009",
+   "n_expected_words": 16,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c8ca528a2aa7",
+    "first_heard_token": "ام",
+    "last_heard_token": "قدير",
+    "tokens_heard": 16,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 528.007,
+   "dur_s": 19.541,
+   "end_s": 547.548,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042010",
+   "n_expected_words": 15,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "31ece1cdc905",
+    "first_heard_token": "وما",
+    "last_heard_token": "انيب",
+    "tokens_heard": 15,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 547.548,
+   "dur_s": 17.294,
+   "end_s": 564.842,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042011",
+   "n_expected_words": 19,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "5ab8c8b798c7",
+    "first_heard_token": "فاطر",
+    "last_heard_token": "البصير",
+    "tokens_heard": 19,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 564.842,
+   "dur_s": 23.698,
+   "end_s": 588.54,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042012",
+   "n_expected_words": 13,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "9a5f080c02de",
+    "first_heard_token": "له",
+    "last_heard_token": "عليم",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 588.54,
+   "dur_s": 17.467,
+   "end_s": 606.007,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042013",
+   "n_expected_words": 38,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "723e3595f8d7",
+    "first_heard_token": "شرع",
+    "last_heard_token": "ينيب",
+    "tokens_heard": 37,
+    "flags": [
+     {
+      "exp": "وصي",
+      "best": 0.5,
+      "at": 5
+     },
+     {
+      "exp": "به",
+      "best": 0.57,
+      "at": 5
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 606.007,
+   "dur_s": 38.53,
+   "end_s": 644.537,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042014",
+   "n_expected_words": 30,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "2719e997e00a",
+    "first_heard_token": "وما",
+    "last_heard_token": "ريب",
+    "tokens_heard": 30,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 644.537,
+   "dur_s": 33.708,
+   "end_s": 678.245,
+   "cc_128k": 0.9993,
+   "cc_64k": 0.9979,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042015",
+   "n_expected_words": 34,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "9da5e2a47a4b",
+    "first_heard_token": "فلذلك",
+    "last_heard_token": "المصير",
+    "tokens_heard": 34,
+    "flags": [
+     {
+      "exp": "حجه",
+      "best": 0.67,
+      "at": 26
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 678.245,
+   "dur_s": 46.923,
+   "end_s": 725.168,
+   "cc_128k": 0.9983,
+   "cc_64k": 0.9968,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042016",
+   "n_expected_words": 18,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "d7fc996f53ea",
+    "first_heard_token": "والذين",
+    "last_heard_token": "شديد",
+    "tokens_heard": 19,
+    "flags": [
+     {
+      "exp": "يحاجون",
+      "best": 0.67,
+      "at": 1
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 725.168,
+   "dur_s": 26.152,
+   "end_s": 751.32,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042017",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "bd833815dc70",
+    "first_heard_token": "الله",
+    "last_heard_token": "قريب",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 751.32,
+   "dur_s": 13.257,
+   "end_s": 764.577,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042018",
+   "n_expected_words": 22,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "fea566444476",
+    "first_heard_token": "يستعجل",
+    "last_heard_token": "بعيد",
+    "tokens_heard": 22,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 764.577,
+   "dur_s": 24.311,
+   "end_s": 788.888,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.9979,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042019",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "2bfb8239c3a5",
+    "first_heard_token": "الله",
+    "last_heard_token": "العزيز",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 788.888,
+   "dur_s": 14.017,
+   "end_s": 802.905,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042020",
+   "n_expected_words": 22,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "5c65240395c0",
+    "first_heard_token": "من",
+    "last_heard_token": "نصيب",
+    "tokens_heard": 22,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 802.905,
+   "dur_s": 20.135,
+   "end_s": 823.04,
+   "cc_128k": 0.9985,
+   "cc_64k": 0.9971,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042021",
+   "n_expected_words": 22,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "865f4c0c76ea",
+    "first_heard_token": "ام",
+    "last_heard_token": "اليم",
+    "tokens_heard": 22,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 823.04,
+   "dur_s": 23.302,
+   "end_s": 846.342,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042022",
+   "n_expected_words": 24,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4605ab191498",
+    "first_heard_token": "تري",
+    "last_heard_token": "الكبير",
+    "tokens_heard": 24,
+    "flags": [
+     {
+      "exp": "روضات",
+      "best": 0.67,
+      "at": 13
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 846.342,
+   "dur_s": 30.658,
+   "end_s": 877.0,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042023",
+   "n_expected_words": 29,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "ba653b3a38e4",
+    "first_heard_token": "ذلك",
+    "last_heard_token": "شكور",
+    "tokens_heard": 29,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 877.0,
+   "dur_s": 32.188,
+   "end_s": 909.188,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042024",
+   "n_expected_words": 22,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "31cc9c422284",
+    "first_heard_token": "ام",
+    "last_heard_token": "الصدور",
+    "tokens_heard": 24,
+    "flags": [
+     {
+      "exp": "يشا",
+      "best": 0.67,
+      "at": 7
+     },
+     {
+      "exp": "الله",
+      "best": 0.57,
+      "at": 8
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 909.188,
+   "dur_s": 25.307,
+   "end_s": 934.495,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042025",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "27f255446389",
+    "first_heard_token": "وهو",
+    "last_heard_token": "تفعلون",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "ويعفوا",
+      "best": 0.73,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 934.495,
+   "dur_s": 11.845,
+   "end_s": 946.34,
+   "cc_128k": 0.9982,
+   "cc_64k": 0.9968,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042026",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "e43a830fbe35",
+    "first_heard_token": "ويستجيب",
+    "last_heard_token": "شديد",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 946.34,
+   "dur_s": 16.97,
+   "end_s": 963.31,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042027",
+   "n_expected_words": 17,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "8c0fd018b8ec",
+    "first_heard_token": "ولو",
+    "last_heard_token": "بصير",
+    "tokens_heard": 17,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 963.31,
+   "dur_s": 21.56,
+   "end_s": 984.87,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042028",
+   "n_expected_words": 13,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "526051718422",
+    "first_heard_token": "وهو",
+    "last_heard_token": "الحميد",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "ما",
+      "best": 0.29,
+      "at": 8
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 984.87,
+   "dur_s": 13.87,
+   "end_s": 998.74,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042029",
+   "n_expected_words": 16,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "719d5928fe4a",
+    "first_heard_token": "ومن",
+    "last_heard_token": "قدير",
+    "tokens_heard": 16,
+    "flags": [
+     {
+      "exp": "جمعهم",
+      "best": 0.67,
+      "at": 12
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 998.74,
+   "dur_s": 20.04,
+   "end_s": 1018.78,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042030",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a64b93b86ddd",
+    "first_heard_token": "وما",
+    "last_heard_token": "كثير",
+    "tokens_heard": 9,
+    "flags": [
+     {
+      "exp": "عن",
+      "best": 0,
+      "at": null
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1018.78,
+   "dur_s": 13.962,
+   "end_s": 1032.742,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042031",
+   "n_expected_words": 14,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a603ea16d267",
+    "first_heard_token": "وما",
+    "last_heard_token": "نصير",
+    "tokens_heard": 14,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1032.742,
+   "dur_s": 16.903,
+   "end_s": 1049.645,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042032",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "bb11bc3e524f",
+    "first_heard_token": "ومن",
+    "last_heard_token": "الاعلام",
+    "tokens_heard": 6,
+    "flags": [
+     {
+      "exp": "ءايته",
+      "best": 0.6,
+      "at": 1
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1049.645,
+   "dur_s": 6.867,
+   "end_s": 1056.512,
+   "cc_128k": 0.9982,
+   "cc_64k": 0.9965,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042033",
+   "n_expected_words": 15,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "5d77e300d6dc",
+    "first_heard_token": "ان",
+    "last_heard_token": "شكور",
+    "tokens_heard": 15,
+    "flags": [
+     {
+      "exp": "الريح",
+      "best": 0.73,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1056.512,
+   "dur_s": 16.943,
+   "end_s": 1073.455,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042034",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "d89c1ef0fe75",
+    "first_heard_token": "او",
+    "last_heard_token": "كثير",
+    "tokens_heard": 6,
+    "flags": [
+     {
+      "exp": "عن",
+      "best": 0,
+      "at": null
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1073.455,
+   "dur_s": 7.852,
+   "end_s": 1081.307,
+   "cc_128k": 0.9989,
+   "cc_64k": 0.9978,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042035",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "f2003f8ec389",
+    "first_heard_token": "ويعلم",
+    "last_heard_token": "محيص",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1081.307,
+   "dur_s": 10.293,
+   "end_s": 1091.6,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9981,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042036",
+   "n_expected_words": 17,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "086e9c5028d3",
+    "first_heard_token": "فما",
+    "last_heard_token": "يتوكلون",
+    "tokens_heard": 17,
+    "flags": [
+     {
+      "exp": "وابقي",
+      "best": 0.73,
+      "at": 11
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1091.6,
+   "dur_s": 21.955,
+   "end_s": 1113.555,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042037",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "e70a2872cd64",
+    "first_heard_token": "والذين",
+    "last_heard_token": "يغفرون",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1113.555,
+   "dur_s": 12.618,
+   "end_s": 1126.173,
+   "cc_128k": 0.9983,
+   "cc_64k": 0.9968,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042038",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1e8b73cf0b75",
+    "first_heard_token": "والذين",
+    "last_heard_token": "ينفقون",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "ومما",
+      "best": 0.67,
+      "at": 9
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1126.173,
+   "dur_s": 19.157,
+   "end_s": 1145.33,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042039",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "e438eb7bb676",
+    "first_heard_token": "والذين",
+    "last_heard_token": "تصيرون",
+    "tokens_heard": 6,
+    "flags": [
+     {
+      "exp": "هم",
+      "best": 0,
+      "at": null
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1145.33,
+   "dur_s": 7.448,
+   "end_s": 1152.778,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042040",
+   "n_expected_words": 14,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "bc36f6d9e0b9",
+    "first_heard_token": "وجزاء",
+    "last_heard_token": "الظالمين",
+    "tokens_heard": 13,
+    "flags": [
+     {
+      "exp": "سييه",
+      "best": 0.29,
+      "at": 4
+     },
+     {
+      "exp": "عفا",
+      "best": 0.67,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1152.778,
+   "dur_s": 19.455,
+   "end_s": 1172.233,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9981,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042041",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c7db98f02a1e",
+    "first_heard_token": "ولمن",
+    "last_heard_token": "سبيل",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1172.233,
+   "dur_s": 11.659,
+   "end_s": 1183.892,
+   "cc_128k": 0.9993,
+   "cc_64k": 0.9979,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042042",
+   "n_expected_words": 15,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "6d9e235a9263",
+    "first_heard_token": "انما",
+    "last_heard_token": "اليم",
+    "tokens_heard": 15,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1183.892,
+   "dur_s": 17.281,
+   "end_s": 1201.173,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042043",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "b50566b09e9f",
+    "first_heard_token": "ولما",
+    "last_heard_token": "الامور",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1201.173,
+   "dur_s": 8.125,
+   "end_s": 1209.298,
+   "cc_128k": 0.9993,
+   "cc_64k": 0.9979,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042044",
+   "n_expected_words": 20,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "67fcca9c4e29",
+    "first_heard_token": "ومن",
+    "last_heard_token": "سبيل",
+    "tokens_heard": 20,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1209.298,
+   "dur_s": 21.944,
+   "end_s": 1231.242,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042045",
+   "n_expected_words": 27,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4ae2ee50e37b",
+    "first_heard_token": "وتراهم",
+    "last_heard_token": "مقيم",
+    "tokens_heard": 27,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1231.242,
+   "dur_s": 33.813,
+   "end_s": 1265.055,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042046",
+   "n_expected_words": 16,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4958638ec374",
+    "first_heard_token": "وما",
+    "last_heard_token": "سبيل",
+    "tokens_heard": 16,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1265.055,
+   "dur_s": 19.303,
+   "end_s": 1284.358,
+   "cc_128k": 0.9985,
+   "cc_64k": 0.9972,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042047",
+   "n_expected_words": 21,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a26fda5b9445",
+    "first_heard_token": "استجيبوا",
+    "last_heard_token": "مكير",
+    "tokens_heard": 21,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1284.358,
+   "dur_s": 23.887,
+   "end_s": 1308.245,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042048",
+   "n_expected_words": 27,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "31b69a21b5ce",
+    "first_heard_token": "فان",
+    "last_heard_token": "كفور",
+    "tokens_heard": 27,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1308.245,
+   "dur_s": 35.06,
+   "end_s": 1343.305,
+   "cc_128k": 0.9985,
+   "cc_64k": 0.9972,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042049",
+   "n_expected_words": 15,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "02292fddff9e",
+    "first_heard_token": "لله",
+    "last_heard_token": "الذكور",
+    "tokens_heard": 15,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1343.305,
+   "dur_s": 23.058,
+   "end_s": 1366.363,
+   "cc_128k": 0.9983,
+   "cc_64k": 0.9969,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042050",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "0187751d7cd5",
+    "first_heard_token": "او",
+    "last_heard_token": "قدير",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1366.363,
+   "dur_s": 17.919,
+   "end_s": 1384.282,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042051",
+   "n_expected_words": 22,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a5d307a6d138",
+    "first_heard_token": "وما",
+    "last_heard_token": "حكيم",
+    "tokens_heard": 22,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1384.282,
+   "dur_s": 24.965,
+   "end_s": 1409.247,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042052",
+   "n_expected_words": 27,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "ac456e155511",
+    "first_heard_token": "وكذلك",
+    "last_heard_token": "مستقيم",
+    "tokens_heard": 26,
+    "flags": [
+     {
+      "exp": "ما",
+      "best": 0.44,
+      "at": 11
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1409.247,
+   "dur_s": 31.931,
+   "end_s": 1441.178,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "042053",
+   "n_expected_words": 15,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c8c4f589a94e",
+    "first_heard_token": "صراط",
+    "last_heard_token": "الامور",
+    "tokens_heard": 14,
+    "flags": [
+     {
+      "exp": "له",
+      "best": 0.67,
+      "at": 3
+     },
+     {
+      "exp": "السموت",
+      "best": 0.44,
+      "at": 9
+     },
+     {
+      "exp": "وما",
+      "best": 0.33,
+      "at": 9
+     },
+     {
+      "exp": "في",
+      "best": 0.4,
+      "at": 10
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1441.178,
+   "dur_s": 13.64,
+   "end_s": 1454.818,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043000",
+   "n_expected_words": 1,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "02aef0a772c0",
+    "first_heard_token": "بسم",
+    "last_heard_token": "الرحيم",
+    "tokens_heard": 4,
+    "flags": [
+     {
+      "exp": "بسماللهالرحمنالرحيم",
+      "best": 0.48,
+      "at": 2
+     }
+    ],
+    "extra_after_ayah": [
+     "بسم",
+     "الله",
+     "الرحمن",
+     "الرحيم"
+    ]
+   },
+   "master": "11356960",
+   "start_s": 1454.818,
+   "dur_s": 4.882,
+   "end_s": 1459.7,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043001",
+   "n_expected_words": 1,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "e89ad0049f8a",
+    "first_heard_token": "حميم",
+    "last_heard_token": "حميم",
+    "tokens_heard": 1,
+    "flags": [
+     {
+      "exp": "حم",
+      "best": 0.67,
+      "at": 0
+     }
+    ],
+    "extra_after_ayah": [
+     "حميم"
+    ]
+   },
+   "master": "11356960",
+   "start_s": 1459.7,
+   "dur_s": 4.228,
+   "end_s": 1463.928,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043002",
+   "n_expected_words": 2,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4ec1a4341153",
+    "first_heard_token": "والكتاب",
+    "last_heard_token": "المبين",
+    "tokens_heard": 2,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1463.928,
+   "dur_s": 3.667,
+   "end_s": 1467.595,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043003",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "6221778fcd6e",
+    "first_heard_token": "انا",
+    "last_heard_token": "تعقلون",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1467.595,
+   "dur_s": 8.688,
+   "end_s": 1476.283,
+   "cc_128k": 0.9982,
+   "cc_64k": 0.9967,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043004",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "736751d44ade",
+    "first_heard_token": "وانه",
+    "last_heard_token": "حكيم",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1476.283,
+   "dur_s": 8.662,
+   "end_s": 1484.945,
+   "cc_128k": 0.9996,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043005",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "2ee870ab3867",
+    "first_heard_token": "افنضرب",
+    "last_heard_token": "مسرفين",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1484.945,
+   "dur_s": 10.887,
+   "end_s": 1495.832,
+   "cc_128k": 0.9987,
+   "cc_64k": 0.9975,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043006",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "d67c1bbe4d85",
+    "first_heard_token": "وكم",
+    "last_heard_token": "الاولين",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1495.832,
+   "dur_s": 7.086,
+   "end_s": 1502.918,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043007",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "35937c59f007",
+    "first_heard_token": "وما",
+    "last_heard_token": "يستهزيون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1502.918,
+   "dur_s": 9.74,
+   "end_s": 1512.658,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043008",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a928ecca2b18",
+    "first_heard_token": "فاهلكنا",
+    "last_heard_token": "الاولين",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1512.658,
+   "dur_s": 9.375,
+   "end_s": 1522.033,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043009",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "19089d7a726f",
+    "first_heard_token": "ولان",
+    "last_heard_token": "العليم",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1522.033,
+   "dur_s": 14.257,
+   "end_s": 1536.29,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043010",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "f2871423aec4",
+    "first_heard_token": "الذي",
+    "last_heard_token": "تهتدون",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1536.29,
+   "dur_s": 12.08,
+   "end_s": 1548.37,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043011",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "179696a5fac7",
+    "first_heard_token": "والذين",
+    "last_heard_token": "تخرجون",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "نزل",
+      "best": 0.67,
+      "at": 1
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1548.37,
+   "dur_s": 19.575,
+   "end_s": 1567.945,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043012",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "94b2f4a6e897",
+    "first_heard_token": "والذي",
+    "last_heard_token": "تركبون",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1567.945,
+   "dur_s": 11.623,
+   "end_s": 1579.568,
+   "cc_128k": 0.9983,
+   "cc_64k": 0.9968,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043013",
+   "n_expected_words": 20,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c74e4d8d4673",
+    "first_heard_token": "لتستوي",
+    "last_heard_token": "مقرنين",
+    "tokens_heard": 20,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1579.568,
+   "dur_s": 27.02,
+   "end_s": 1606.588,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043014",
+   "n_expected_words": 4,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "ee5eda0cace7",
+    "first_heard_token": "وانا",
+    "last_heard_token": "قلبون",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1606.588,
+   "dur_s": 6.507,
+   "end_s": 1613.095,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043015",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "13b9725360c4",
+    "first_heard_token": "وجعلوا",
+    "last_heard_token": "مبين",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1613.095,
+   "dur_s": 12.675,
+   "end_s": 1625.77,
+   "cc_128k": 0.9987,
+   "cc_64k": 0.9975,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043016",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "79d4c3bea6c1",
+    "first_heard_token": "ام",
+    "last_heard_token": "بالبنين",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1625.77,
+   "dur_s": 9.497,
+   "end_s": 1635.267,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043017",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "dc937367da1e",
+    "first_heard_token": "واذا",
+    "last_heard_token": "كظيم",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "ظل",
+      "best": 0.5,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1635.267,
+   "dur_s": 13.71,
+   "end_s": 1648.977,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.9981,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043018",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1bf16c3fdfd7",
+    "first_heard_token": "ومن",
+    "last_heard_token": "مبين",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1648.977,
+   "dur_s": 8.353,
+   "end_s": 1657.33,
+   "cc_128k": 0.9996,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043019",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1e55d24bbddc",
+    "first_heard_token": "وجعل",
+    "last_heard_token": "ويسالون",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "انثا",
+      "best": 0.67,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1657.33,
+   "dur_s": 18.173,
+   "end_s": 1675.503,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043020",
+   "n_expected_words": 15,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a12e1d61968d",
+    "first_heard_token": "وقالوا",
+    "last_heard_token": "يخرصون",
+    "tokens_heard": 14,
+    "flags": [
+     {
+      "exp": "ان",
+      "best": 0.67,
+      "at": 11
+     },
+     {
+      "exp": "هم",
+      "best": 0.67,
+      "at": 11
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1675.503,
+   "dur_s": 15.91,
+   "end_s": 1691.413,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043021",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1bc317a05637",
+    "first_heard_token": "ام",
+    "last_heard_token": "مستمسكون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1691.412,
+   "dur_s": 10.66,
+   "end_s": 1702.072,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": 1.0,
+   "overlap_samples": 48
+  },
+  {
+   "file": "043022",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1722a81daaf5",
+    "first_heard_token": "بل",
+    "last_heard_token": "مهتدون",
+    "tokens_heard": 11,
+    "flags": [
+     {
+      "exp": "ءاثرهم",
+      "best": 0.6,
+      "at": 9
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1702.072,
+   "dur_s": 15.018,
+   "end_s": 1717.09,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043023",
+   "n_expected_words": 21,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "2c3a8b858b52",
+    "first_heard_token": "وكذلك",
+    "last_heard_token": "قتدون",
+    "tokens_heard": 21,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1717.09,
+   "dur_s": 29.838,
+   "end_s": 1746.928,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043024",
+   "n_expected_words": 14,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "bd409028b8eb",
+    "first_heard_token": "قال",
+    "last_heard_token": "كافرون",
+    "tokens_heard": 15,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1746.928,
+   "dur_s": 19.007,
+   "end_s": 1765.935,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043025",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1751d3d3657f",
+    "first_heard_token": "فانتقمنا",
+    "last_heard_token": "المكذبين",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356960",
+   "start_s": 1765.935,
+   "dur_s": 11.38,
+   "end_s": 1777.315,
+   "cc_128k": 0.9988,
+   "cc_64k": 0.9976,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043026",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "239ab663569b",
+    "first_heard_token": "واذ",
+    "last_heard_token": "تعبدون",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 10.445,
+   "dur_s": 12.828,
+   "end_s": 23.273,
+   "cc_128k": 0.9987,
+   "cc_64k": 0.9976,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043027",
+   "n_expected_words": 5,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "e4ed9b5d0a75",
+    "first_heard_token": "الا",
+    "last_heard_token": "سيهدين",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 23.273,
+   "dur_s": 6.657,
+   "end_s": 29.93,
+   "cc_128k": 0.9996,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043028",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "5e48524557f0",
+    "first_heard_token": "وجعلها",
+    "last_heard_token": "يرجعون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 29.93,
+   "dur_s": 9.518,
+   "end_s": 39.448,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043029",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "7203757c716b",
+    "first_heard_token": "بل",
+    "last_heard_token": "مبين",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 39.448,
+   "dur_s": 15.095,
+   "end_s": 54.543,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043030",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "6fe8493df296",
+    "first_heard_token": "ولما",
+    "last_heard_token": "كافرون",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 54.543,
+   "dur_s": 12.017,
+   "end_s": 66.56,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043031",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "8ff8755bcef2",
+    "first_heard_token": "وقالوا",
+    "last_heard_token": "نعظيم",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "القريتين",
+      "best": 0.71,
+      "at": 8
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 66.56,
+   "dur_s": 10.412,
+   "end_s": 76.972,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043032",
+   "n_expected_words": 25,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "5de98c17903c",
+    "first_heard_token": "هم",
+    "last_heard_token": "يجمعون",
+    "tokens_heard": 26,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 76.972,
+   "dur_s": 32.238,
+   "end_s": 109.21,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043033",
+   "n_expected_words": 17,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "5a0ae24a0833",
+    "first_heard_token": "ولولا",
+    "last_heard_token": "يظهرون",
+    "tokens_heard": 17,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 109.21,
+   "dur_s": 28.48,
+   "end_s": 137.69,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043034",
+   "n_expected_words": 5,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c16f9ec6e621",
+    "first_heard_token": "ولبيوتهم",
+    "last_heard_token": "يتكيون",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 137.69,
+   "dur_s": 8.27,
+   "end_s": 145.96,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043035",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "b8047538a0cb",
+    "first_heard_token": "وزخرفا",
+    "last_heard_token": "للمتقين",
+    "tokens_heard": 12,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 145.96,
+   "dur_s": 17.01,
+   "end_s": 162.97,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043036",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "7a15213477b6",
+    "first_heard_token": "ومن",
+    "last_heard_token": "قرين",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 162.97,
+   "dur_s": 11.117,
+   "end_s": 174.087,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043037",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "fa30d110bd38",
+    "first_heard_token": "وانهم",
+    "last_heard_token": "مهتدون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 174.087,
+   "dur_s": 11.175,
+   "end_s": 185.262,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043038",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "b62e3e5f3976",
+    "first_heard_token": "حتي",
+    "last_heard_token": "القرين",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "يليت",
+      "best": 0.55,
+      "at": 6
+     },
+     {
+      "exp": "بيني",
+      "best": 0.73,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 185.262,
+   "dur_s": 12.033,
+   "end_s": 197.295,
+   "cc_128k": 0.9996,
+   "cc_64k": 0.9979,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043039",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "663e1ce3d971",
+    "first_heard_token": "ولن",
+    "last_heard_token": "مشتركون",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 197.295,
+   "dur_s": 10.975,
+   "end_s": 208.27,
+   "cc_128k": 0.9985,
+   "cc_64k": 0.9972,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043040",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "8b79b2595b00",
+    "first_heard_token": "افانت",
+    "last_heard_token": "مبين",
+    "tokens_heard": 11,
+    "flags": [
+     {
+      "exp": "ضلل",
+      "best": 0.57,
+      "at": 9
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 208.27,
+   "dur_s": 11.925,
+   "end_s": 220.195,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9987,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043041",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "9243b40d7b8f",
+    "first_heard_token": "فانما",
+    "last_heard_token": "منتقمون",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 220.195,
+   "dur_s": 10.002,
+   "end_s": 230.197,
+   "cc_128k": 0.9988,
+   "cc_64k": 0.9977,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043042",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "9b347cf69784",
+    "first_heard_token": "او",
+    "last_heard_token": "مقتدرون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 230.197,
+   "dur_s": 9.853,
+   "end_s": 240.05,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9981,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043043",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "a6cda4712a1a",
+    "first_heard_token": "فستمسك",
+    "last_heard_token": "مستقيم",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 240.05,
+   "dur_s": 11.202,
+   "end_s": 251.252,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043044",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "9ebb0991be19",
+    "first_heard_token": "وانه",
+    "last_heard_token": "تسالون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 251.252,
+   "dur_s": 8.916,
+   "end_s": 260.168,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043045",
+   "n_expected_words": 13,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "55805dbcbc76",
+    "first_heard_token": "واسال",
+    "last_heard_token": "يعبدون",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 260.168,
+   "dur_s": 14.212,
+   "end_s": 274.38,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043046",
+   "n_expected_words": 12,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1417d942e015",
+    "first_heard_token": "ولقد",
+    "last_heard_token": "العالمين",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "وملايه",
+      "best": 0.73,
+      "at": 6
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 274.38,
+   "dur_s": 14.168,
+   "end_s": 288.548,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043047",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "90d2d147a795",
+    "first_heard_token": "فلما",
+    "last_heard_token": "يضحكون",
+    "tokens_heard": 6,
+    "flags": [
+     {
+      "exp": "هم",
+      "best": 0.33,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 288.548,
+   "dur_s": 10.735,
+   "end_s": 299.283,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043048",
+   "n_expected_words": 13,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "94124b21feae",
+    "first_heard_token": "وما",
+    "last_heard_token": "يرجعون",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 299.283,
+   "dur_s": 15.59,
+   "end_s": 314.873,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043049",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "93ec874b13de",
+    "first_heard_token": "وقالوا",
+    "last_heard_token": "لمهتدون",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "ادع",
+      "best": 0.67,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 314.873,
+   "dur_s": 12.087,
+   "end_s": 326.96,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043050",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "b328507768a3",
+    "first_heard_token": "فلما",
+    "last_heard_token": "ينكثون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 326.96,
+   "dur_s": 8.685,
+   "end_s": 335.645,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043051",
+   "n_expected_words": 17,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "3cb8b6c4270d",
+    "first_heard_token": "ونادي",
+    "last_heard_token": "تبصرون",
+    "tokens_heard": 18,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 335.645,
+   "dur_s": 18.53,
+   "end_s": 354.175,
+   "cc_128k": 0.9985,
+   "cc_64k": 0.9973,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043052",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "d63f60028a17",
+    "first_heard_token": "ام",
+    "last_heard_token": "يبين",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 354.175,
+   "dur_s": 9.457,
+   "end_s": 363.632,
+   "cc_128k": 0.9986,
+   "cc_64k": 0.9972,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043053",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "948de972fe43",
+    "first_heard_token": "فلولي",
+    "last_heard_token": "مقترنين",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 363.632,
+   "dur_s": 14.085,
+   "end_s": 377.717,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043054",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "3e80ef9e8478",
+    "first_heard_token": "فاستخف",
+    "last_heard_token": "فاسقين",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 377.717,
+   "dur_s": 12.026,
+   "end_s": 389.743,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043055",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "15b567ce2e86",
+    "first_heard_token": "فلما",
+    "last_heard_token": "اجمعين",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 389.743,
+   "dur_s": 9.777,
+   "end_s": 399.52,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.9981,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043056",
+   "n_expected_words": 4,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "b318ea472268",
+    "first_heard_token": "فجعلناهم",
+    "last_heard_token": "للاخرين",
+    "tokens_heard": 4,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 399.52,
+   "dur_s": 6.98,
+   "end_s": 406.5,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043057",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4d732c051f3b",
+    "first_heard_token": "ولما",
+    "last_heard_token": "يصدون",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 406.5,
+   "dur_s": 8.63,
+   "end_s": 415.13,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9988,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043058",
+   "n_expected_words": 14,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1f13eed19c31",
+    "first_heard_token": "وقالوا",
+    "last_heard_token": "خصمون",
+    "tokens_heard": 12,
+    "flags": [
+     {
+      "exp": "هو",
+      "best": 0.29,
+      "at": 5
+     },
+     {
+      "exp": "بل",
+      "best": 0.67,
+      "at": 9
+     },
+     {
+      "exp": "هم",
+      "best": 0.67,
+      "at": 9
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 415.13,
+   "dur_s": 14.817,
+   "end_s": 429.947,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043059",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1f2a3142c292",
+    "first_heard_token": "ان",
+    "last_heard_token": "اصراييل",
+    "tokens_heard": 11,
+    "flags": [
+     {
+      "exp": "اسرءيل",
+      "best": 0.62,
+      "at": 10
+     }
+    ],
+    "extra_after_ayah": [
+     "اصراييل"
+    ]
+   },
+   "master": "11356945",
+   "start_s": 429.947,
+   "dur_s": 12.083,
+   "end_s": 442.03,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.9981,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043060",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "cfe422b4979e",
+    "first_heard_token": "ولو",
+    "last_heard_token": "يخلفون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 442.03,
+   "dur_s": 13.843,
+   "end_s": 455.873,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043061",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "0d5ab7b1ba35",
+    "first_heard_token": "وانه",
+    "last_heard_token": "مستقيم",
+    "tokens_heard": 10,
+    "flags": [
+     {
+      "exp": "بها",
+      "best": 0.67,
+      "at": 5
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 455.873,
+   "dur_s": 14.597,
+   "end_s": 470.47,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043062",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "64c4214784cd",
+    "first_heard_token": "ولا",
+    "last_heard_token": "مبين",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 470.47,
+   "dur_s": 10.237,
+   "end_s": 480.707,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043063",
+   "n_expected_words": 17,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "47e1f408e09f",
+    "first_heard_token": "ولما",
+    "last_heard_token": "واطيعون",
+    "tokens_heard": 17,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 480.707,
+   "dur_s": 21.571,
+   "end_s": 502.278,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043064",
+   "n_expected_words": 9,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "723fb5044a8c",
+    "first_heard_token": "ان",
+    "last_heard_token": "مستقيم",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 502.278,
+   "dur_s": 12.327,
+   "end_s": 514.605,
+   "cc_128k": 0.9998,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043065",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1300c0a8eac5",
+    "first_heard_token": "فاختلف",
+    "last_heard_token": "اليم",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 514.605,
+   "dur_s": 12.912,
+   "end_s": 527.517,
+   "cc_128k": 0.9987,
+   "cc_64k": 0.9974,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043066",
+   "n_expected_words": 10,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "ddf29d914679",
+    "first_heard_token": "هل",
+    "last_heard_token": "يشعرون",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 527.517,
+   "dur_s": 12.488,
+   "end_s": 540.005,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043067",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "ba7db98541dd",
+    "first_heard_token": "الاخي",
+    "last_heard_token": "المتخين",
+    "tokens_heard": 8,
+    "flags": [
+     {
+      "exp": "الاخلاء",
+      "best": 0.67,
+      "at": 0
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 540.005,
+   "dur_s": 11.245,
+   "end_s": 551.25,
+   "cc_128k": 0.9982,
+   "cc_64k": 0.9967,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043068",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "95a66512829a",
+    "first_heard_token": "يا",
+    "last_heard_token": "تحزنون",
+    "tokens_heard": 9,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 551.25,
+   "dur_s": 9.132,
+   "end_s": 560.382,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043069",
+   "n_expected_words": 5,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "f428792e557a",
+    "first_heard_token": "الذين",
+    "last_heard_token": "مسلمين",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 560.382,
+   "dur_s": 7.593,
+   "end_s": 567.975,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043070",
+   "n_expected_words": 5,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "7f952a09172a",
+    "first_heard_token": "ادخل",
+    "last_heard_token": "تحبرون",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 567.975,
+   "dur_s": 7.943,
+   "end_s": 575.918,
+   "cc_128k": 0.9988,
+   "cc_64k": 0.9976,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043071",
+   "n_expected_words": 15,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "bc896fa0b158",
+    "first_heard_token": "رطاف",
+    "last_heard_token": "خالدون",
+    "tokens_heard": 15,
+    "flags": [
+     {
+      "exp": "ذهب",
+      "best": 0.67,
+      "at": 4
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 575.918,
+   "dur_s": 22.345,
+   "end_s": 598.263,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043072",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "aa63665c1a22",
+    "first_heard_token": "وتلك",
+    "last_heard_token": "تعملون",
+    "tokens_heard": 8,
+    "flags": [
+     {
+      "exp": "اورثتموها",
+      "best": 0.57,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 598.263,
+   "dur_s": 9.87,
+   "end_s": 608.133,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043073",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "cd941c11d9fc",
+    "first_heard_token": "لكم",
+    "last_heard_token": "تاكلون",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 608.133,
+   "dur_s": 9.28,
+   "end_s": 617.413,
+   "cc_128k": 0.9996,
+   "cc_64k": 0.9983,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043074",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4b9124e772b8",
+    "first_heard_token": "ان",
+    "last_heard_token": "مخالدون",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 617.413,
+   "dur_s": 8.112,
+   "end_s": 625.525,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043075",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "7bf7ff7aed9b",
+    "first_heard_token": "لا",
+    "last_heard_token": "مبلسون",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 625.525,
+   "dur_s": 6.635,
+   "end_s": 632.16,
+   "cc_128k": 0.9989,
+   "cc_64k": 0.9978,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043076",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "744d242f1cd6",
+    "first_heard_token": "وما",
+    "last_heard_token": "الظالمين",
+    "tokens_heard": 5,
+    "flags": [
+     {
+      "exp": "كانوا",
+      "best": 0.73,
+      "at": 3
+     },
+     {
+      "exp": "هم",
+      "best": 0.5,
+      "at": 3
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 632.16,
+   "dur_s": 7.735,
+   "end_s": 639.895,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043077",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "2a9fdf18718f",
+    "first_heard_token": "ونادوا",
+    "last_heard_token": "كثون",
+    "tokens_heard": 10,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 639.895,
+   "dur_s": 11.655,
+   "end_s": 651.55,
+   "cc_128k": 0.9985,
+   "cc_64k": 0.9972,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043078",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "d2a371ac0b69",
+    "first_heard_token": "لقد",
+    "last_heard_token": "كارهون",
+    "tokens_heard": 7,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 651.55,
+   "dur_s": 10.17,
+   "end_s": 661.72,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043079",
+   "n_expected_words": 5,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "f23f465ef11f",
+    "first_heard_token": "ام",
+    "last_heard_token": "مبرمون",
+    "tokens_heard": 5,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 661.72,
+   "dur_s": 7.145,
+   "end_s": 668.865,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9988,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043080",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "37fa416ea0ae",
+    "first_heard_token": "ام",
+    "last_heard_token": "يكتبون",
+    "tokens_heard": 11,
+    "flags": [
+     {
+      "exp": "بلي",
+      "best": 0.67,
+      "at": 7
+     }
+    ],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 668.865,
+   "dur_s": 14.193,
+   "end_s": 683.058,
+   "cc_128k": 0.9984,
+   "cc_64k": 0.997,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043081",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "7d7fe98adeb2",
+    "first_heard_token": "قل",
+    "last_heard_token": "العابذين",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 683.058,
+   "dur_s": 9.195,
+   "end_s": 692.253,
+   "cc_128k": 0.9997,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043082",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "c7d34357daeb",
+    "first_heard_token": "سبحان",
+    "last_heard_token": "يصفون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 692.253,
+   "dur_s": 9.42,
+   "end_s": 701.673,
+   "cc_128k": 0.9994,
+   "cc_64k": 0.9979,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043083",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "7244f5d91045",
+    "first_heard_token": "فذرهم",
+    "last_heard_token": "يوعدون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 701.673,
+   "dur_s": 9.507,
+   "end_s": 711.18,
+   "cc_128k": 0.9996,
+   "cc_64k": 0.9985,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043084",
+   "n_expected_words": 11,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "fba5a002f10b",
+    "first_heard_token": "وهو",
+    "last_heard_token": "العليم",
+    "tokens_heard": 11,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 711.18,
+   "dur_s": 12.86,
+   "end_s": 724.04,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043085",
+   "n_expected_words": 13,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "6bc745a30208",
+    "first_heard_token": "وتبارك",
+    "last_heard_token": "ترجعون",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 724.04,
+   "dur_s": 15.285,
+   "end_s": 739.325,
+   "cc_128k": 1.0,
+   "cc_64k": 0.9986,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043086",
+   "n_expected_words": 13,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "4528c4b77935",
+    "first_heard_token": "ولا",
+    "last_heard_token": "يعلمون",
+    "tokens_heard": 13,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 739.325,
+   "dur_s": 13.452,
+   "end_s": 752.777,
+   "cc_128k": 0.9984,
+   "cc_64k": 0.997,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043087",
+   "n_expected_words": 8,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "1ac3c06a25b9",
+    "first_heard_token": "ولان",
+    "last_heard_token": "يوفكون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 752.777,
+   "dur_s": 12.94,
+   "end_s": 765.717,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9984,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043088",
+   "n_expected_words": 7,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "758372bf2494",
+    "first_heard_token": "وقيله",
+    "last_heard_token": "يومنون",
+    "tokens_heard": 8,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 765.717,
+   "dur_s": 9.293,
+   "end_s": 775.01,
+   "cc_128k": 0.9995,
+   "cc_64k": 0.9982,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  },
+  {
+   "file": "043089",
+   "n_expected_words": 6,
+   "e64kbps": {
+    "sha1_12_in_repo_now": "0efcf2fccf29",
+    "first_heard_token": "فصفح",
+    "last_heard_token": "يعلمون",
+    "tokens_heard": 6,
+    "flags": [],
+    "extra_after_ayah": []
+   },
+   "master": "11356945",
+   "start_s": 775.01,
+   "dur_s": 8.207,
+   "end_s": 783.217,
+   "cc_128k": 0.9999,
+   "cc_64k": 0.998,
+   "editions_identical": true,
+   "overlap_ms": null,
+   "overlap_samples": null
+  }
+ ]
+}
