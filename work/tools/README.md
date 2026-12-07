@@ -1,4 +1,123 @@
+# Slice tooling
 
+Every slice runs these and nothing else. Do not modify a file in this directory: if a tool is wrong, report it to main and it gets fixed once, for everyone.
+
+| file | what it does |
+|---|---|
+| `fetch_gated.py` | download a part master and refuse it unless it decodes to its catalogue duration |
+| `spans2.py` | resumable per-file runner: fetch, gate, correlate, checkpoint |
+| `write_surah.py` | assemble one surah's table from the checkpoints |
+| `surplus.py` | the surplus-token screen, run after the reads |
+| `spans.py` | correlation primitives imported by the two above |
+| `quran-uthmani.txt` | the reference text, `surah\|ayah\|text`, one ayah per line |
+
+Paths come from the tree, not from a fixed sandbox: `SPANROOT` (default `/tmp/w13`) is the root holding `parts/`, `work/`, `main441/`; `MANIFEST` overrides `work/parts_manifest.json`. Needs `numpy`, `scipy`, `ffmpeg`, and `faster-whisper` for the reads.
+
+## The fetch gate
+
+A part master must decode to within 2 s of its catalogue duration before any row is cut from it:
+
+    python3 work/tools/fetch_gated.py --manifest work/parts_manifest.json --out parts/
+
+On a mismatch it re-downloads, three times, then refuses the part and records it in `work/master_rejections.json`. A truncated transfer decodes cleanly and `ffmpeg -c copy` exits 0 on it, so neither the exit status nor the byte size is evidence of a whole part. A byte-size check or a list of known-bad durations passes a truncated master: six parts were refused in one night at sizes from 3.6 MB to 22.4 MB and cut points from 224 s to 1399 s. The cut lands where the transfer stopped, not at a fixed limit.
+
+A truncated transfer is a prefix of the real recording, so rows measured before the cut point were measured against genuine audio. The damage is a part that ends early and silently, which shows as missing files at its tail: look at the part's tail, not at its rows.
+
+## The per-file runner
+
+    SPANROOT=$PWD python3 work/tools/spans2.py 006
+
+One surah per call, lowest first. It writes a checkpoint line per file to `work/spans2/part_<refno>_<edition>.jsonl`, so an interrupted run resumes where it stopped and never re-measures a file it already has. Cross-correlation against the part master, 16 kHz mono, sequential search window opening 0.4 s before the previous file's measured end.
+
+## The table
+
+    SPANROOT=$PWD python3 work/tools/write_surah.py 006
+
+Writes `work/spans_006.json`: one row per delivered file, both editions' `cc` measured separately, the `editions_gate` block, the seams with their measured regions, the `part_end_tails` block, and the `surah_join` block. Read the method line it writes; it states what the cross-correlation proves (the delivered file is the same stretch of the same master, start and end located to one sample) and what it does not (that the words are right, or that the boundary took the right pause).
+
+`part_end_tails` covers every part end inside the surah, not only one that falls on its last file: the closing phrase is deleted by the build after the last ayah of every part, so the master's tail after that file is voiced audio and in no delivered file. Measured here, 4.0 to 4.6 s.
+
+`surah_join` states the sample delta at both ends where both sides are measured. It is the cheapest proof of no gap and no overlap between surahs, so state it per surah.
+
+## The surplus screen
+
+    SPANROOT=$PWD python3 work/tools/surplus.py 006 128 --write
+
+Reads the whole-file transcript in `work/mainread/128/<file>.json` and the reference text, then adds to each row:
+
+- `surplus_count` / `surplus_tokens`: words heard after the ayah's last word. A file cut late carries them; a clean file has none.
+- `reached_last_word`: false means the read never got to the ayah's last word, which with `silence_after_speech_s` is the early-cut signature.
+- `last_speech_end_s`, `silence_after_speech_s`.
+
+This screen flags candidates, it does not pass or fail a file. A garbled or truncated last token is what a correctly cut file also produces, because the last word is heard with no following context; that is why the last token is never graded by itself. A candidate is settled on the envelope: is there speech in the file after the ayah's last word, or silence to the last sample.
+
+The reads must exist first: one whole-file read per delivered file, 128 kbps only, output `work/mainread/128/<file>.json` as a list of `{"w", "s", "e"}`.
+
+## The reference file, and its hash
+
+The reference for Mansour is `work/tools/quran-uthmani.txt`: 1,370,878 bytes, 6,264 lines (6,236 ayahs plus the basmalas), 77,881 words, 9,414 of them carrying a dagger alef, 9,838 occurrences.
+
+    sha256   bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8
+
+Check that hash at clone time, before a single row is graded. It is not `tools/text_tokens.json` and not any copy of it: three workers in the other build graded against a contaminated reference inherited from a working tree, and every rate they computed is void. A reference file is an instrument, and an instrument without a hash is a rumour.
+
+The dagger alef U+0670 is a LETTER, not a mark. `mktext.py --dagger-alif` converts it to a plain alef, and so does every normaliser in this directory (they convert before stripping marks). A normaliser that strips it compares the heard word against a word the reference does not spell, and manufactures mismatches of its own: in the other build that bug alone accounted for two thirds of a block's failures.
+
+Which screen output predates the fix, so nobody quotes it as a measurement:
+
+- `work/surplus_018.json`, `surplus_019.json`, `surplus_020.json` and `work/certified_018_019_020.json`: computed with the old normaliser that stripped the dagger alef, and with the pre-standard read (`work/mainread/`). Superseded.
+- `work/surplus_018_std.json`, `surplus_019_std.json`, `surplus_020_std.json` and `work/rule122_mainread_std.json`: computed with the fix, on the fleet-standard read (`work/mainread_std/`). These are the numbers to quote.
+
+## Re-validating a master that was already downloaded
+
+Yes: run the gate over the part again and it re-validates the file on disk before it downloads anything. If the file fails, the rejection is recorded with `mode: on-disk`, the file is removed, and the fetch proceeds through the three paths. So a slice that staged masters before the reconnect fix does not need to invent anything: point `fetch_gated.py` at the same `--out` directory and the existing files are checked, refused if short, and replaced.
+
+    python3 work/tools/fetch_gated.py --manifest work/parts_manifest.json --out parts/
+
+A master that passes is left alone; a master that fails leaves a row in `master_rejections.json` naming the part, the refno, the file, the byte size, the decoded duration, the catalogue duration and the mode that produced it.
+
+## Two instrument properties, both paid for tonight
+
+**A traceback reading as "the master is gone" is exactly the wrong signal to give eleven workers.** A partially written part file makes the decode raise, and before this fix the run died with a traceback instead of counting the attempt as failed. `fetch_gated.py` now returns a decode failure as a failed attempt with the reason in the rejection record, and moves to the next download path. If a fetch dies with a traceback anyway, re-run it; do not conclude the master is unavailable and do not hand-roll a fetcher.
+
+**The basmala strip has its own fold.** The reference writes الرحمن with a superscript alef, so the converting fold reads الرحمان and a four-token comparison against بسم الله الرحمن الرحيم stops matching, which makes every surah-opening file grade one edge wrong (010001 looks like it opens on ألف instead of بسم). The comparison therefore uses `norm_nodag()`, which drops the dagger alef entirely instead of converting it, and only that comparison uses it. Same family as the dagger-alef bug one level down: a comparison that is right about the rule and wrong about the bytes.
+
+**شكرا لكم in a tail is a silence hallucination, not audio.** Whisper Arabic invents the phrase in silence. It appeared once in 346 certified files (018110), where the real speech ends at 12.7 s, the file runs to 30.672 s, and the phrase sits at 30.00-30.64 s with the ayah's last word missing from the read altogether. Record it as a silence hallucination; check any instance against where the real speech ends before treating it as a surplus word.
+
+## A tell that is not a fault: a long token inside the ayah
+
+A token longer than 3 s with both edges correct and both neighbours correct is a recogniser artefact, not a cut fault: it happens when two words are fused into one token, and the audio is continuous. Record it and do not open it. In 001-002's 225 rows, 42 carry such a token, the longest 002097 وهدى at 10.44 s and 002022 ماء at 10.72 s, and every one of them sits inside the ayah, none at an edge. The rule opens a row only when the long token is AT an edge, because there it can hide a missing or duplicated word.
+
+## شكرا لكم at a tail: silence proves a hallucination, real audio does not prove a cut
+
+The phrase is a Whisper artefact, and silence under it does prove a hallucination. The reverse does not hold: **real audio under the phrase does not prove a cut.** Two conditions decide a tail surplus, not one, and neither of them is the phrase's position.
+
+1. **A tail-window read from the start of the suspect audio decides whose words they are.** If the window renders the ayah's own last word, the surplus is the reader, not the reciter. On 004090 the phrase occupies 58.90-60.09 s at peak -24.2 dB with 105 of 193 frames voiced, and that audio is the ayah's own last word سبيلا drawn out, which the whole-file pass split into سبيل plus شكرا لكم; a window from 57.0 s renders كم عليهم سبيل and one from 59.0 s renders بيلة, both the end of سبيلا, neither belonging to the next ayah.
+2. **The envelope decides whether anything is there at all.** On 004091 the surplus opened on ستجدون, which is 004092's first word - a textbook late cut by shape - but the envelope put the words at 49.240-49.340 with zero duration, 0 of 27 frames voiced, peak -70.8 dB, and a window from 49.0 returned nothing. 4:91 and 4:92 simply both open on ستجدون. A one-condition rule cannot tell that coincidence from a fault.
+
+So **no surplus at a tail authorises a re-cut on its own.** The envelope decides whether anything is there and the tail-window read decides whose words they are. Neither of those is re-cut authority either: the only authority is a word missing from a file that turns up at the head of the next one, allowing that head to be a recognised split or fusion of its own reference word, and Main approves those himself.
+
+Worked clearance, 018110: شكرا at 30.00 s and لكم at 30.64 s with the file running to 30.672 s, real speech ending at 12.7 s on واحد, and the ayah's last word أحدا absent from the whole-file read. That is the silence case, so it is a hallucination, and the row is cleared because a window over 12.4 s to the end recovered the entire missing half and ended on أحد at 28.78-29.56 s with speech to 30.01 s in the envelope. A row whose window does not recover the ayah's last word goes to the seam test, not to a class.
+
+## Head-edge failures: two shapes, each confirmed twice
+
+Neither shape is a cut, and neither should be opened as one.
+- two words fused into a single token: 003111 ليضركم for لن يضروكم, and 003117 مسلما for مثل ما;
+- one word whose ending the reader re-rendered: 004002 واتل for واتوا, and 004074 فالنقات for فليقاتل.
+
+Both shapes leave the last edge exact. They are the reader.
+
+## A pass on these rows is not evidence of a clean cut
+
+In the 003-004 pass, 7 of 294 rows are not distinguishable from the next ayah by the edge test, and 3 of those only through a next-ayah edge word of three letters or fewer: 003098 (قل), 003144 (وما), 004092 (ومن). The full list is 003001, 003098, 003144, 003145, 004011, 004037, 004092. Subtract them before quoting any coverage number taken from that table.
+
+## A tail surplus is settled by a second reader, not by argument
+
+004090 is the clean instance: a whole-file read with both edges exact, 36 of 36, no surplus, last token سبيلا, and one 7.06 s token at the tail - the drawn-out سبيلا - matching the envelope of 58.90-60.09 s at -24.2 dB voiced. So the شكرا لكم there is one reader's split of the tail, and a second reader on the same audio did not produce it. When a tail looks wrong, the cheapest answer is another reader on the same audio, and the window is what says whose words they are.
+
+## The reference behind a table is part of the table
+
+The 003-004 edge table was graded on `tools/text_tokens.json`, sha256 8a864b98 (built with --dagger-alif), while the certified sample and the 001-002 reads were graded on `quran-uthmani.txt`, sha256 bf4f57b9. Both fold the dagger alef correctly, so both are valid instruments, but a row graded on one is not comparable by count with a row graded on the other: re-score its stored token list instead.
 
 ## The tree's reader: readfile.py, and no slice writes its own
 
