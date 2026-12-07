@@ -1,0 +1,54 @@
+# Slice tooling
+
+Every slice runs these and nothing else. Do not modify a file in this directory: if a tool is wrong, report it to main and it gets fixed once, for everyone.
+
+| file | what it does |
+|---|---|
+| `fetch_gated.py` | download a part master and refuse it unless it decodes to its catalogue duration |
+| `spans2.py` | resumable per-file runner: fetch, gate, correlate, checkpoint |
+| `write_surah.py` | assemble one surah's table from the checkpoints |
+| `surplus.py` | the surplus-token screen, run after the reads |
+| `spans.py` | correlation primitives imported by the two above |
+| `quran-uthmani.txt` | the reference text, `surah\|ayah\|text`, one ayah per line |
+
+Paths come from the tree, not from a fixed sandbox: `SPANROOT` (default `/tmp/w13`) is the root holding `parts/`, `work/`, `main441/`; `MANIFEST` overrides `work/parts_manifest.json`. Needs `numpy`, `scipy`, `ffmpeg`, and `faster-whisper` for the reads.
+
+## The fetch gate
+
+A part master must decode to within 2 s of its catalogue duration before any row is cut from it:
+
+    python3 work/tools/fetch_gated.py --manifest work/parts_manifest.json --out parts/
+
+On a mismatch it re-downloads, three times, then refuses the part and records it in `work/master_rejections.json`. A truncated transfer decodes cleanly and `ffmpeg -c copy` exits 0 on it, so neither the exit status nor the byte size is evidence of a whole part. A byte-size check or a list of known-bad durations passes a truncated master: six parts were refused in one night at sizes from 3.6 MB to 22.4 MB and cut points from 224 s to 1399 s. The cut lands where the transfer stopped, not at a fixed limit.
+
+A truncated transfer is a prefix of the real recording, so rows measured before the cut point were measured against genuine audio. The damage is a part that ends early and silently, which shows as missing files at its tail: look at the part's tail, not at its rows.
+
+## The per-file runner
+
+    SPANROOT=$PWD python3 work/tools/spans2.py 006
+
+One surah per call, lowest first. It writes a checkpoint line per file to `work/spans2/part_<refno>_<edition>.jsonl`, so an interrupted run resumes where it stopped and never re-measures a file it already has. Cross-correlation against the part master, 16 kHz mono, sequential search window opening 0.4 s before the previous file's measured end.
+
+## The table
+
+    SPANROOT=$PWD python3 work/tools/write_surah.py 006
+
+Writes `work/spans_006.json`: one row per delivered file, both editions' `cc` measured separately, the `editions_gate` block, the seams with their measured regions, the `part_end_tails` block, and the `surah_join` block. Read the method line it writes; it states what the cross-correlation proves (the delivered file is the same stretch of the same master, start and end located to one sample) and what it does not (that the words are right, or that the boundary took the right pause).
+
+`part_end_tails` covers every part end inside the surah, not only one that falls on its last file: the closing phrase is deleted by the build after the last ayah of every part, so the master's tail after that file is voiced audio and in no delivered file. Measured here, 4.0 to 4.6 s.
+
+`surah_join` states the sample delta at both ends where both sides are measured. It is the cheapest proof of no gap and no overlap between surahs, so state it per surah.
+
+## The surplus screen
+
+    SPANROOT=$PWD python3 work/tools/surplus.py 006 128 --write
+
+Reads the whole-file transcript in `work/mainread/128/<file>.json` and the reference text, then adds to each row:
+
+- `surplus_count` / `surplus_tokens`: words heard after the ayah's last word. A file cut late carries them; a clean file has none.
+- `reached_last_word`: false means the read never got to the ayah's last word, which with `silence_after_speech_s` is the early-cut signature.
+- `last_speech_end_s`, `silence_after_speech_s`.
+
+This screen flags candidates, it does not pass or fail a file. A garbled or truncated last token is what a correctly cut file also produces, because the last word is heard with no following context; that is why the last token is never graded by itself. A candidate is settled on the envelope: is there speech in the file after the ayah's last word, or silence to the last sample.
+
+The reads must exist first: one whole-file read per delivered file, 128 kbps only, output `work/mainread/128/<file>.json` as a list of `{"w", "s", "e"}`.

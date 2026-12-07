@@ -21,3 +21,7 @@ Four seams fall outside that band - 019028 (16%), 019043 (28%), 018018 (34%), 01
 ## The master duration gate
 
 A master that decodes cleanly can still be a truncated transfer: `ffmpeg -c copy` returns 0, the file decodes, and every row cut from it measures correctly and agrees with itself. The only instrument that sees it is the catalogue duration. Check the decoded duration of every master against the catalogue at fetch time and refuse the master if it differs by more than 2 s; do not treat a byte size as the check, since truncated transfers were observed at 1399.0 s and at 1409.0 s on different parts.
+
+## Slice tooling
+
+The runner, the fetch gate, the table writer and the surplus screen that every slice of the Mansour build uses are in `work/tools/`, with their own README. Do not patch them in a slice: a bug is a message to main.
