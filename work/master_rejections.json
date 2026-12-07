@@ -7,6 +7,79 @@
   "decoded_s": 704.485,
   "catalogue_s": 1793,
   "why": "decoded 704.485 s against catalogue 1793 s",
-  "at": "2026-12-07T06:09:43"
+  "at": "2026-12-07T06:09:43",
+  "resolved": {
+   "decoded_s": 1792.56,
+   "at": null,
+   "note": "refetched under the reconnect flags after two plain failures (S2 README); catalogue 1793 s"
+  }
+ },
+ {
+  "part": 29,
+  "refno": "11356967",
+  "file": "11356967.mp3",
+  "bytes": 23592960,
+  "sha1_12": "f1fa689408f3",
+  "decoded_s": 1474.525,
+  "catalogue_s": 1748,
+  "why": "short: decoded 1474.525 s against catalogue 1748 s (already on disk)",
+  "mode": "on-disk",
+  "at": "2026-12-07T06:17:20",
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue on the first gated attempt, plain path (S3); exact decoded duration not in the delivered record"
+  }
+ },
+ {
+  "part": 32,
+  "refno": "11356965",
+  "file": "11356965.mp3",
+  "bytes": 17504685,
+  "sha1_12": "193952a00a82",
+  "decoded_s": 1094.005,
+  "catalogue_s": 1786,
+  "why": "short: decoded 1094.005 s against catalogue 1786 s (already on disk)",
+  "mode": "on-disk",
+  "at": "2026-12-07T06:19:15",
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue on the first gated attempt, plain path (S3); exact decoded duration not in the delivered record"
+  }
+ },
+ {
+  "part": 33,
+  "refno": "11356954",
+  "file": "11356954.mp3",
+  "bytes": 11824557,
+  "sha1_12": "df59d749277a",
+  "decoded_s": 738.997,
+  "catalogue_s": 1743,
+  "why": "short: decoded 738.997 s against catalogue 1743 s (already on disk)",
+  "mode": "on-disk",
+  "at": "2026-12-07T06:21:14",
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue on the first gated attempt, plain path (S3); exact decoded duration not in the delivered record"
+  }
+ },
+ {
+  "part": 34,
+  "refno": "11356956",
+  "file": "11356956.mp3",
+  "bytes": 9024429,
+  "sha1_12": "ef85b9bc0a54",
+  "decoded_s": 563.989,
+  "catalogue_s": 1803,
+  "why": "short: decoded 563.989 s against catalogue 1803 s (already on disk)",
+  "mode": "on-disk",
+  "at": "2026-12-07T06:23:10",
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue on the first gated attempt, plain path (S3); exact decoded duration not in the delivered record"
+  }
  }
 ]
