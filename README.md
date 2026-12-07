@@ -90,3 +90,48 @@
 3. فحص الحجم بالبايت، أو قائمة بمدد معروفة السوء، **يمرّر** جزءًا مقطوعًا. ستة أجزاء رُفضت في ليلة واحدة بأحجام ومواضع قطع مختلفة: من 3,584,685 إلى 22,384,557 بايت، ومن 224.0 إلى 1399.0 ثانية. والجزء 7 مثال عملي: 1399.0 ثانية مقابل 1744 في الكتالوج، وحجمه 22,384,557 بايت، أي قريب من حجم ظُنّ أنه سقف ثابت فكاد يُتخذ فحصًا. القطع يقع حيث يتوقف النقل، لا عند حدّ ثابت.
 4. أثر القطع محدود ويجب ألّا يُفهم على غير وجهه: التنزيل المقطوع بادئة صحيحة من التسجيل، فما قيس قبل موضع القطع قيس على صوت حقيقي. والخطر ليس صفوفًا خاطئة، بل جزءًا ينتهي مبكرًا بلا إعلان، أي ملفات ناقصة عند ذيله. فمن وجد جزءًا مقتطعًا بعد حين ينظر إلى ذيله لا إلى صفوفه: الصفوف قبل موضع القطع سليمة، والنقص يظهر في آخر السورة لا في أولها.
 5. التنزيلات التي مرّت بهذا الفحص، وحجم كل جزء وبصمته (sha1) ومدته المفكوكة، مسجَّلة في `work/masters_verified.json`، والمرفوضة في `work/master_rejections.json`.
+
+## معيار تقييم الأطراف (منقول حرفيًا من بناء المنشاوي، القواعد 110-115)
+
+Adopted verbatim as this build's grading standard. Rules 111-115 are quoted word for word from README.md of `mahmoud-siddiq-minshawi-murattal-radio-128kbps-ayat`, main, on 7 December 2026; rule 110 governs the record and applies here as written.
+
+111. The imla'i last word is not a cut fault. محموده heard for محمودا, كفوره for كفورا, سجده for سجدا,
+    سبيل for سبيلا: the same word with a different orthographic ending, which the recogniser and the
+    written reference disagree about and the audio cannot settle either way. An edge mismatch of this
+    shape alone never opens a row and never needs a re-read; the note says which shape it is.
+112. The opening-word fusion is not a lost word. قلكونوا heard for قل, واتذ for وات: two reference words
+    taken as one token, so the count comes up one short while the audio is continuous and the first
+    word is inside the token. A row short by one whose first heard token contains the ayah's first word
+    is cleared on this shape, and the note says so.
+113. The muqatta'at is heard as letter names. المص comes back as four tokens and الم as three, so the
+    count exceeds the ayah's written form by three and two. That is the recitation spelling the letters
+    out, not a decode fault, and the written form being one word is not the expected count: it is named
+    here so that nobody fixes it again.
+114. Recogniser punctuation inside a token is not a word difference. وبنين؟ heard for وبنين, and the same
+    with a comma or a full stop the reference does not carry: the letters are the ayah's, the mark is the
+    recogniser's. Compare the token with its punctuation stripped before an edge mismatch is counted, and
+    a row whose only difference is a mark is not opened.
+115. A short count defaults to the read, not to the audio. The owner listened to 002145 (2:145, أهواءهم من
+    بعد) in the delivered 128k file and heard من, and every read we ran dropped it with no pause, no gap
+    and no edge mismatch: the word vanishes from the transcript as though it were never spoken. So a
+    short count is evidence about the reader until a windowed or word-timestamped read also fails, and
+    only a deficit that survives a windowed read is a cut defect; 007092 is the worked example of the
+    other case, a file of 9.6 s for an ayah that needs 19.6 s. An ear on the delivered file outranks
+    every read we have. When the owner settles a row that way it is recorded as cleared-on-ear, with the
+    read kept beside it as the record of what the reader missed.
+
+Rule 110 in force: every read block keeps its token list, not only its count, so a disputed row can be re-derived instead of read again.
+
+Under this standard the certified sample of 018-020 grades: first word 333 of 344 (96.8%), last word 327 of 344 (95.1%), both edges 316 of 344 (91.9%). The 17 last-word mismatches that survive every class are named in `work/graded_wf_018_019_020.json`.
+
+## حدّ القطع المقيس
+
+عبر 346 ملفًا معتمدًا في 018-020، لم يُقَس في أيّ ملف صوتٌ عند آخر عيّنة: أدنى صمت في الذيل 0.29 ثانية، والوسيط 0.85، وكل ملف ينتهي في صمت. وكل مرشح قطع مبكر رفعه فحص الكلمات الزائدة انتهى إلى فشل قراءة، لا إلى صوت ناقص. فسؤال «هل القطوع آمنة» صار مقيسًا لا مفترضًا، وهذا هو الجواب الذي يُنقل.
+
+## آلة القراءة
+
+Every read in this build records its instrument string, and a row read with a different instrument is not comparable with anyone else's:
+
+`faster-whisper 1.2.1, model small, int8, CPU, language ar, beam 1, word_timestamps on, vad_filter off passed explicitly, unpadded, one whole-file read per delivered file.`
+
+Medium and large do not fit on these boxes: medium int8 runs out of memory at about 2 GB, so reaching for a bigger model loses the box and not only the run. The 018-020 certified sample predates this line and its string is recorded in `work/graded_wf_018_019_020.json`, including the two deviations it carries (vad_filter left at its default, and non-default no-speech and log-probability thresholds).
