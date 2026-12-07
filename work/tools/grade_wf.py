@@ -85,10 +85,35 @@ def imlai(a, b):
     return False
 
 
+ORDER = ['exact', "imla'i ending (111)", 'opening-word fusion (112)', 'recogniser spelling, one letter',
+         'recogniser spelling, two letters', 'fragment of the word', 'UNEXPLAINED']
+
+
+def _rank(c):
+    return ORDER.index(c.split(' [')[0]) if c.split(' [')[0] in ORDER else len(ORDER)
+
+
 def cls_edge(heard, exp, first=False):
+    """The edge comparison is tried under both folds and the better result wins, exactly as rule 151
+    takes the best rung on a joined run. norm() turns the dagger alef U+0670 into a plain alef, which
+    is right when the dagger stands for a long a (العالمين) and wrong when it is silent (ذَٰلِكُم read
+    ذلك): after the fold the reference is ذالكم at five letters against a heard ذلك at three, and a
+    word nobody disputes fails. norm_nodag() drops the dagger instead. A word that passes under either
+    fold passes, so the tool never has to decide per word whether the alef is long or silent, which is
+    a judgement it cannot make."""
     if not heard:
         return 'no token'
-    h, e = norm(heard), norm(exp)
+    best, best_fold = None, None
+    for fold in (norm, norm_nodag):
+        c = _cls_edge_one(fold(heard), fold(exp), first)
+        if best is None or _rank(c) < _rank(best):
+            best, best_fold = c, fold.__name__
+    if best_fold == 'norm_nodag' and _rank(best) < len(ORDER) - 1:
+        return best + ' [dagger fold]'
+    return best
+
+
+def _cls_edge_one(h, e, first=False):
     if h == e:
         return 'exact'
     if imlai(h, e):

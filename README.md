@@ -517,3 +517,16 @@ The owner's rule, as it reached this record (his voice note at 71388726, to main
 wB mechanised that rule as a line in the gate: GATE exit 32 reports 0 seam candidates - no short row-edition whose missing word sits at the neighbour's head as a whole token, and none whose neighbour head is a proper prefix of the missing word by three letters or more - beside 600 clean seams whose next file opens on its own reference first word. A candidate is a pair for a windowed read, not a defect. This is the most useful line in the gate, because it is the only one that answers the question the owner actually asked, and it belongs at the top of the gate output with the reference-provenance line (exit 31: 1,285 shas recorded, 1,285 matching), not buried among the failures.
 
 The gate's state on main is not green, and it is recorded by its numbers rather than described: exit 13 - 372 row-editions carry a verdict stamped from an edition block with no per-row count, beside 0 carrying a positive verdict with no count at all; exit 14 - 30 rows carry both read keys; exit 19 - 2 tables name one read-state key at the top and use the other in their rows. All three are red on pristine main before any write, and wB pushed spans_004 with ALLOW=1 over them after showing the red was not its own (372 before, 372 after). That is the right thing to record and a dangerous habit to keep: a gate that every lane can step over after proving the red is not its own stops being a gate within a day. So the repair is on main before another slice lands, in this order - the 30 double-key rows first because they are unambiguous, then the 2 mismatched headers, then the 372 stamped rows, which is the only one that needs a judgement about what the record should say. For the 372 the field added has to survive the gate passing: a row that says measured or inherited is the point, and a gate line that stops printing once it is green would defeat it. A measured verdict and an inherited one have been sharing a column, and the difference between them is the difference between a measurement and a copy.
+
+## النافذة على الحد الأول: 27 من 27
+
+طُبّقت نافذة الرأس على 27 حدًّا أولًا غير مطابق، لا على الصفّين اللذين عُرضا منها: 23 استُعيدت، و4 لم تُستعد، و0 نافذة لم تسمع شيئًا. والرُّتب مسمّاة: 7 مطابق، و7 هيكلي، و9 احتواء. وهذه هي الأرقام التي تجعلها آلة لا إنقاذًا. ثم بعد قاعدة 151 صارت النافذة 27 من 27: 7 مطابق، و5 مطبِّع خفيف، و12 هيكلي، و3 احتواء، وصنف الحد الأول الصارم هبط إلى صفَّي طبعة على ملف واحد.
+
+## ذيول الأجزاء ووصل السور: أرقام تبدأ توزيعًا
+
+- وصل 044059 و045000 مقيسًا إلى العيّنة: 044059 ينتهي عند 1270.387 ثانية و045000 يبدأ عند 1270.387، بفارق 0 عيّنة.
+- ذيل جزء بصيغة ختام محذوفة: بعد 045026 في الجزء 49، 4.318 ثانية صوت مسموع في أي ملف مُسلَّم؛ ويُقرأ بجانب 4.196 ثانية بعد 041036 في الجزء 47. وهذان رقمان في توزيع لا حالتان منفردتان: إن حمل كل ذيل جزء بين 4.2 و4.3 ثانية من الصيغة فالوصل يُكتب مدًى لا أمثلة.
+
+## الجدولان 003 و004 يُقرآن زوجًا
+
+spans_003 لا يحمل حقل صنف ولا حقل وصل أصلًا: الأصناف موجودة نصًّا في `note`، واختبار الوصل طُبّق في الحجة ولم يُسجَّل في الصفّ. وspans_004 يحملها كلها. فـwB يعيد 003 إلى الشكل نفسه من قراءات يملكها، وهو كتابة جدول لا إعادة قراءة. ويُقرأ الجدولان زوجًا بعد ذلك: من قيّم واحدًا منهما فليقرأ الآخر، لأن الفرق بينهما كان في التسجيل لا في الصوت.
