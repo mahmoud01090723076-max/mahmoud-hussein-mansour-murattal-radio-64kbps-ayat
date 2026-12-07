@@ -132,3 +132,14 @@ S3 graded 017 with tools copied from f7b23e1, which is before the dagger-alef fi
 ## Master rejections: one file for the build, with a resolved field
 
 `work/master_rejections.json` is one array for the build, not one per part and not one per slice: the key is part plus refno plus attempt time, since a part is the same part whoever downloads it, and the catalogue is build-wide, so a part with no entry is visibly absent. Each entry carries part, refno, file, bytes, sha1_12, decoded_s, catalogue_s, why, mode, at, and then `resolved`: either the clearing attempt's decoded_s and at, or false while it stands. A record of a part's state, not a list of bad luck. Slices deliver entries to append, never a file to overwrite.
+
+## Appending to a document: read it into a variable first
+
+A one-line append written as `open(p,'w').write(open(p).read() + text)` truncates the file when the write handle is opened, before the read in the same expression runs. The read returns nothing, the write succeeds, and the file is left holding only the new section. This cost the README here 40 kB of content twice in one night, silently, because nothing about the call fails.
+
+Read into a variable, then open for write:
+
+    s = open(p, encoding='utf-8').read()
+    open(p, 'w', encoding='utf-8').write(s.rstrip('\n') + '\n' + new_section)
+
+And when a document is the deliverable, check its size against the previous commit before pushing it: `git diff --stat HEAD~1 -- README.md` showing 1 insertion and 3,000 deletions is the mistake announcing itself.
