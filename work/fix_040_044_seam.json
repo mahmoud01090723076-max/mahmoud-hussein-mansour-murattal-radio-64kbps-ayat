@@ -1,5 +1,5 @@
 {
- "what": "two seams re-cut so that each ayah file ends at the end of its ayah and the reciter's repetition of the phrase sits at the start of the NEXT ayah file",
+ "edition_64_method": "the 64k file for every row was produced by transcoding the 128k cut, not by encoding the part master at the row's own start_s and end_s. That deviates from the settled rule. Consequence: the audio carries a second lossy generation; the boundaries and sample counts are identical either way because they come from the 128k analysis. The files were not rebuilt. See the warning section at the top of README.md.", "what": "two seams re-cut so that each ayah file ends at the end of its ayah and the reciter's repetition of the phrase sits at the start of the NEXT ayah file",
  "owner_ruling": "the ayah file ends at the end of the ayah, and the repetition of the phrase belongs to the start of the NEXT ayah, not the end of the previous one",
  "why_now": "the state on origin/main before this commit had both seams inside the repeated phrase: 040073 ended 3.0 s into the repetition, splitting it across two files, and 044034 ended 2.6 s into it. The owner had heard corrected clips earlier; those corrected files were never committed, so main still carried the original master cut. Nothing reverted them - the fix never landed.",
  "seams": [
