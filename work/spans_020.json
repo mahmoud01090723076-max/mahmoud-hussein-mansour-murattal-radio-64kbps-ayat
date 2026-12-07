@@ -3,30 +3,48 @@
  "editions": "128 kbps and 64 kbps; timings measured separately in each edition, identical to the sample in 136 of 136 files",
  "method": "normalised cross-correlation of each cut file against its part master, 16 kHz mono. Search: sequential - each file was searched in a window opening 0.4 s before the previous file's measured end and closing 8 s after it, widened to 90 s and then 300 s only when the best peak was below 0.97 or sat on a window edge; no file needed the widest window. The six files that open a part or open a surah inside a part (018001, 018050, 019001, 019056, 020001, 020099) were searched over the whole master in 250 s chunks. A basmala-only file (018000, 019000, 020000) is ambiguous on its own - every part master opens with its own basmala - so it was searched only in the 45 s before the next file's measured start. cc is quoted per file and per edition, measured separately in each. WHAT THIS PROVES: the delivered file is the same stretch of the same master, and its start and end are located to one sample at 16 kHz. WHAT IT DOES NOT PROVE: that the words are right, and that the boundary took the right pause. A file cut one word group late is still the right stretch of the master to the sample - it simply starts late - and cross-correlation cannot see that class. Only the word-level reads catch it, so a full cc table is not a verified mushaf. READ FIELDS: taken from a different instrument, faster-whisper 'small' (int8, CPU), language ar, beam 1, whole-file word timestamps, unpadded, each mp3 decoded to 16 kHz mono; scorer bin/score2.py (last-token end vs the file's own last speech end, flag if more than 1.7 s short; coverage floor 0.6 for 15 or more reference letters). Its false-pass rate scored against the NEXT ayah's reference is 16 of 343 (4.7%), and a whole-file read can drop tokens (018110 dropped its second half and was cleared by a chunked re-read in both editions). 019001 and 020001 (letter names) are cleared on envelope structure, not on transcript. Its token times jitter by about 0.25 s: they identify which silence a token sits in, never where inside it, so every start_s, dur_s and end_s in this table comes from the correlation and none from a read.",
  "masters": {
-  "11356968": "part 31, 1791.384 s decoded at 16 kHz (catalogue 1791 s, delta 0.384 s)",
-  "11356965": "part 32, 1785.696 s decoded at 16 kHz (catalogue 1786 s, delta 0.304 s)"
+  "11356968": "part 31, 1791.373 s decoded at 16 kHz (catalogue 1791 s, delta 0.373 s)",
+  "11356965": "part 32, 1785.685 s decoded at 16 kHz (catalogue 1786 s, delta 0.315 s)"
  },
  "part_join": {
   "11356968|11356965": {
    "seam": "020098 | 020099",
    "prev_last_file_ends_s": 1787.19,
    "next_first_file_starts_s": 10.938,
-   "detail": "020 spans the 31/32 join: 020000-020098 lie in 11356968 and 020099-020135 in 11356965. 020098 ends at 1787.190 s in 11356968, leaving 4.194 s of the master after it; 020099 starts at 10.938 s in 11356965, after that part master's own opening basmala."
+   "detail": "020 spans the 31/32 join: 020000-020098 lie in part 31 (11356968) and 020099-020135 in part 32 (11356965). 020098 ends at 1787.190 s, leaving 4.183 s of the master after it; 020099 starts at 10.938 s, after that part master's own opening basmala."
   }
  },
- "seams": "Every internal seam is exact to within 3 ms (a few samples, the mp3 frame grid) except the rows in seam_exceptions. A negative overlap_ms is a gap: master audio in neither file. A positive one is a repeat: the same master audio in both files.",
+ "seams": "The cut rule is one shared point per boundary. In this table every seam is exact to within 3 ms (a few samples, the mp3 frame grid) except the rows in seam_exceptions, where the two files share a stretch of quiet instead of a single sample. overlap_ms > 0 is a repeat, < 0 is a gap; each row carries the measured level of the shared or missing stretch, so a reader can see whether speech is involved.",
  "seam_exceptions": [
   {
+   "prev_file": "020101",
    "file": "020102",
    "overlap_ms": 564.0,
    "overlap_samples": 9024,
-   "prev_file": "020101"
+   "kind": "repeat: the same master audio is in both files",
+   "region": {
+    "samples": 9024,
+    "rms": 0.00085,
+    "peak": 0.0028,
+    "frames_over_0.02": 0,
+    "frames": 9
+   },
+   "reading": "quiet run: rms 0.00085, peak 0.0028 - no speech in it, so nothing is repeated or lost"
   },
   {
+   "prev_file": "020105",
    "file": "020106",
    "overlap_ms": -39.0,
    "overlap_samples": -624,
-   "prev_file": "020105"
+   "kind": "gap: master audio in neither file",
+   "region": {
+    "samples": 624,
+    "rms": 0.00043,
+    "peak": 0.0014,
+    "frames_over_0.02": 0,
+    "frames": 1
+   },
+   "reading": "quiet run: rms 0.00043, peak 0.0014 - no speech in it, so nothing is repeated or lost"
   }
  ],
  "cc": {
@@ -41,8 +59,14 @@
    "last_file": "020098",
    "file_end_s": 1787.19,
    "tail_s": 4.183,
-   "tail_voiced_frame_fraction": 0.727,
-   "note": "voiced audio in the master after the last ayah file of the part and in no delivered file of it; measured acoustically, not transcribed"
+   "audio": {
+    "samples": 66928,
+    "rms": 0.03636,
+    "peak": 0.2169,
+    "frames_over_0.02": 55,
+    "frames": 81
+   },
+   "note": "voiced audio in the master after the last ayah file of the part and in no delivered file of it: the closing phrase the build deletes by convention. Measured acoustically, not transcribed."
   }
  },
  "master_audio_not_covered_by_this_surah": {
@@ -78,7 +102,27 @@
    ]
   }
  },
- "surah_join": "020000 starts at 545.515 s in its part, exactly where 019098 ends, so the surah seam repeats nothing and drops nothing",
+ "surah_join": {
+  "from_prev": "019098 ends at 545.515 s; 020000 starts at 545.515 s; delta 0 samples",
+  "to_next": "not checked: surah 021 is not measured in this pass and no span table exists for it"
+ },
+ "unassigned_audio": [
+  {
+   "between": "020105 | 020106",
+   "from_s": 86.866,
+   "to_s": 86.905,
+   "len_ms": 39.0,
+   "audio": {
+    "samples": 624,
+    "rms": 0.00043,
+    "peak": 0.0014,
+    "frames_over_0.02": 0,
+    "frames": 1
+   },
+   "reading": "quiet run: rms 0.00043, peak 0.0014 - no speech in it, so nothing is repeated or lost",
+   "note": "the only place in this surah where master audio belongs to no delivered file. Left as measured and not re-cut: moving the next file earlier would move its start into a boundary that cannot be placed to a word, which is the worse trade."
+  }
+ ],
  "read_block": "word-level reads for the same files: work/reads_018_020.json; the per-row read fields are copied here",
  "complete": true,
  "complete_scope": "surah 020 only: every delivered file of this surah in both editions has a span row here",
