@@ -75,3 +75,11 @@ Yes: run the gate over the part again and it re-validates the file on disk befor
     python3 work/tools/fetch_gated.py --manifest work/parts_manifest.json --out parts/
 
 A master that passes is left alone; a master that fails leaves a row in `master_rejections.json` naming the part, the refno, the file, the byte size, the decoded duration, the catalogue duration and the mode that produced it.
+
+## Two instrument properties, both paid for tonight
+
+**A traceback reading as "the master is gone" is exactly the wrong signal to give eleven workers.** A partially written part file makes the decode raise, and before this fix the run died with a traceback instead of counting the attempt as failed. `fetch_gated.py` now returns a decode failure as a failed attempt with the reason in the rejection record, and moves to the next download path. If a fetch dies with a traceback anyway, re-run it; do not conclude the master is unavailable and do not hand-roll a fetcher.
+
+**The basmala strip has its own fold.** The reference writes الرحمن with a superscript alef, so the converting fold reads الرحمان and a four-token comparison against بسم الله الرحمن الرحيم stops matching, which makes every surah-opening file grade one edge wrong (010001 looks like it opens on ألف instead of بسم). The comparison therefore uses `norm_nodag()`, which drops the dagger alef entirely instead of converting it, and only that comparison uses it. Same family as the dagger-alef bug one level down: a comparison that is right about the rule and wrong about the bytes.
+
+**شكرا لكم in a tail is a silence hallucination, not audio.** Whisper Arabic invents the phrase in silence. It appeared once in 346 certified files (018110), where the real speech ends at 12.7 s, the file runs to 30.672 s, and the phrase sits at 30.00-30.64 s with the ayah's last word missing from the read altogether. Record it as a silence hallucination; check any instance against where the real speech ends before treating it as a surplus word.
