@@ -1,0 +1,62 @@
+{
+ "complete": false,
+ "source": "Mansour Egyptian Radio, 59 parts per README (both editions), so 58 internal part ends = 58 pairs = 116 files. The earlier 67/134 came from the 68-part Minshawi build and does not apply here.",
+ "scope": "Only the 4 parts that cover surahs 018-020 are listed (11356967, 11356964, 11356968, 11356965). The span tables for the other parts are not on the worker box that built this file, so 54 of the 58 part ends are NOT in this file and have not been read by this worker.",
+ "closing_phrase_finding": {
+  "rule": "README: the isti'adha and the closing phrase (صدق الله العظيم) at each part's start and end are deleted; a part-end file that carries it is the fault.",
+  "evidence": "In the masters, 3 of the 4 part ends in this range carry the closing (11356967, 11356964, 11356968); 11356965 runs to the end of surah 020 and has no closing in its span table. In the repo files 0 of 4 carry it. This is 4 of 58 part ends, not the whole source."
+ },
+ "rows": [
+  {
+   "part": "11356967",
+   "end_file": "018049",
+   "end_ayah": "18:49",
+   "end_is_last_ayah_of_surah": false,
+   "end_has_phrase": false,
+   "master_has_closing": true,
+   "next_opening_file": "018050",
+   "next_opening_ayah": "18:50",
+   "next_opening_is_first_ayah_of_surah": false,
+   "next_opening_has_phrase": false,
+   "note": "tight trail: file ends 1743.24, master silence after the last word 1742.9-1744.0 (midpoint 1743.45), so the cut is 0.2 s before the midpoint, inside the silence, not a dip cut; trailing silence 0.31 s at -40 dB"
+  },
+  {
+   "part": "11356964",
+   "end_file": "019055",
+   "end_ayah": "19:55",
+   "end_is_last_ayah_of_surah": false,
+   "end_has_phrase": false,
+   "master_has_closing": true,
+   "next_opening_file": "019056",
+   "next_opening_ayah": "19:56",
+   "next_opening_is_first_ayah_of_surah": false,
+   "next_opening_has_phrase": false
+  },
+  {
+   "part": "11356968",
+   "end_file": "020098",
+   "end_ayah": "20:98",
+   "end_is_last_ayah_of_surah": false,
+   "end_has_phrase": false,
+   "master_has_closing": true,
+   "next_opening_file": "020099",
+   "next_opening_ayah": "20:99",
+   "next_opening_is_first_ayah_of_surah": false,
+   "next_opening_has_phrase": false
+  },
+  {
+   "part": "11356965",
+   "end_file": "020135",
+   "end_ayah": "20:135",
+   "end_is_last_ayah_of_surah": true,
+   "end_has_phrase": false,
+   "master_has_closing": false,
+   "next_opening_file": "021000",
+   "next_opening_ayah": "21:basmala",
+   "next_opening_is_first_ayah_of_surah": true,
+   "next_opening_has_phrase": null,
+   "note": "opening file 021000 is outside this worker's range and was not read here"
+  }
+ ],
+ "unread_here": "The opening of part 11356967 (surah 017) and every part outside 018-020 were not read by this worker."
+}
