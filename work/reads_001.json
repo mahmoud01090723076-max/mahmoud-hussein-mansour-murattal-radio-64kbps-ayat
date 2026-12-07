@@ -1,0 +1,335 @@
+{
+"instrument": "faster-whisper 'small' (int8, CPU), language ar, beam 1, whole-file word timestamps, vad_filter=False passed explicitly, unpadded, one whole-file read per delivered file; 1.2.1 / Systran faster-whisper-small",
+"reference": "work/tools/quran-uthmani.txt at 128k main, sha256 bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8, 1,370,878 bytes, 77,881 words (9,414 dagger alef); basmala prefix stripped from ayah 1 of every surah but 001 by token comparison with a dagger-dropped fold; dagger alef U+0670 converted to alef before word comparison",
+"reference_sha256": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8",
+"reference_crosscheck": "graded a second time against api.alquran.cloud quran-uthmani (sha256 0df03e1d6da4fc8138208fec1688f2b416f0dd4ebbd514179f3e5e0fbaf4195f) under the same rules: 0 of 225 rows change verdict",
+"pinned": "read against delivered files in repo main (raw.githubusercontent HEAD, fetched 2026-12-07 06:02 EET)",
+"editions_read": "128k only; the 64k edition is a re-encode of the same cut (README) so one edition is enough for this pass",
+"grading_standard": "Minshawi 128k README rules 110-115 adopted verbatim",
+"complete": true,
+"surahs": [
+"001"
+],
+"files_read": 7,
+"pass": 7,
+"cleared_on_window": 0,
+"fail": 0,
+"audio_defects": 0,
+"note_audio": "no file touched; no re-cut, no re-measure; zero audio defects found on this slice",
+"rows": [
+{
+"file": "001001",
+"reference_first_word": "بسم",
+"reference_last_word": "الرحيم",
+"e128": {
+"sha1_12": "84590ce12475",
+"first_heard_token": "أعوذ",
+"last_heard_token": "الرحيم",
+"tokens": 9,
+"reference_tokens": 4,
+"flags": [
+"opens with isti'adha (README: 001001 = isti'adha + basmala)"
+],
+"verdict": "PASS",
+"fault_class": "",
+"cov": 0.922,
+"gap_to_last_speech_s": 0.82,
+"max_token_s": 1.5,
+"words": [
+[
+" أعوذ",
+0.0,
+1.18
+],
+[
+" بالله",
+1.18,
+2.04
+],
+[
+" من",
+2.04,
+2.38
+],
+[
+" الشيطان",
+2.38,
+3.54
+],
+[
+" الرجيم",
+3.54,
+4.82
+],
+[
+" بسم",
+5.4,
+6.46
+],
+[
+" الله",
+6.46,
+7.04
+],
+[
+" الرحمن",
+7.04,
+8.24
+],
+[
+" الرحيم",
+8.24,
+9.74
+]
+]
+}
+},
+{
+"file": "001002",
+"reference_first_word": "الحمد",
+"reference_last_word": "العالمين",
+"e128": {
+"sha1_12": "02abc23fd712",
+"first_heard_token": "الحمد",
+"last_heard_token": "العالمين",
+"tokens": 4,
+"reference_tokens": 4,
+"flags": [],
+"verdict": "PASS",
+"fault_class": "",
+"cov": 0.848,
+"gap_to_last_speech_s": 0.8,
+"max_token_s": 1.74,
+"words": [
+[
+" الحمد",
+0.0,
+1.38
+],
+[
+" لله",
+1.38,
+2.1
+],
+[
+" رب",
+2.1,
+2.72
+],
+[
+" العالمين",
+2.72,
+4.46
+]
+]
+}
+},
+{
+"file": "001003",
+"reference_first_word": "الرحمان",
+"reference_last_word": "الرحيم",
+"e128": {
+"sha1_12": "9b11b7c8ef79",
+"first_heard_token": "الرحمن",
+"last_heard_token": "الرحيم",
+"tokens": 2,
+"reference_tokens": 2,
+"flags": [
+"first: one-letter (spelling)"
+],
+"verdict": "PASS",
+"fault_class": "",
+"cov": 0.771,
+"gap_to_last_speech_s": 0.89,
+"max_token_s": 1.64,
+"words": [
+[
+" الرحمن",
+0.0,
+1.64
+],
+[
+" الرحيم",
+1.64,
+3.0
+]
+]
+}
+},
+{
+"file": "001004",
+"reference_first_word": "مالك",
+"reference_last_word": "الدين",
+"e128": {
+"sha1_12": "28a401cbb3e5",
+"first_heard_token": "مالك",
+"last_heard_token": "الدين",
+"tokens": 3,
+"reference_tokens": 3,
+"flags": [],
+"verdict": "PASS",
+"fault_class": "",
+"cov": 0.806,
+"gap_to_last_speech_s": 0.8,
+"max_token_s": 1.54,
+"words": [
+[
+" مالك",
+0.0,
+1.54
+],
+[
+" يوم",
+1.54,
+2.1
+],
+[
+" الدين",
+2.1,
+3.32
+]
+]
+}
+},
+{
+"file": "001005",
+"reference_first_word": "اياك",
+"reference_last_word": "نستعين",
+"e128": {
+"sha1_12": "a2122421b69e",
+"first_heard_token": "إياك",
+"last_heard_token": "نستعين",
+"tokens": 4,
+"reference_tokens": 4,
+"flags": [],
+"verdict": "PASS",
+"fault_class": "",
+"cov": 0.864,
+"gap_to_last_speech_s": 0.77,
+"max_token_s": 1.54,
+"words": [
+[
+" إياك",
+0.0,
+1.48
+],
+[
+" نعبد",
+1.48,
+2.14
+],
+[
+" وإياك",
+2.14,
+3.34
+],
+[
+" نستعين",
+3.34,
+4.88
+]
+]
+}
+},
+{
+"file": "001006",
+"reference_first_word": "اهدنا",
+"reference_last_word": "المستقيم",
+"e128": {
+"sha1_12": "5ec780506ec3",
+"first_heard_token": "اهدن",
+"last_heard_token": "المستقيم",
+"tokens": 3,
+"reference_tokens": 3,
+"flags": [
+"first: imla'i-ending (r111)"
+],
+"verdict": "PASS",
+"fault_class": "",
+"cov": 0.824,
+"gap_to_last_speech_s": 0.81,
+"max_token_s": 1.7,
+"words": [
+[
+" اهدن",
+0.0,
+1.2
+],
+[
+" الصراط",
+1.2,
+2.08
+],
+[
+" المستقيم",
+2.08,
+3.78
+]
+]
+}
+},
+{
+"file": "001007",
+"reference_first_word": "صراط",
+"reference_last_word": "الضالين",
+"e128": {
+"sha1_12": "40f538175611",
+"first_heard_token": "صراط",
+"last_heard_token": "ولدظالين",
+"tokens": 8,
+"reference_tokens": 9,
+"flags": [
+"last: tail fusion (r112 shape)",
+"collapsed-token>3s"
+],
+"verdict": "PASS",
+"fault_class": "",
+"cov": 0.945,
+"gap_to_last_speech_s": 0.66,
+"max_token_s": 4.4,
+"words": [
+[
+" صراط",
+0.0,
+1.26
+],
+[
+" الذين",
+1.26,
+2.24
+],
+[
+" أنعمت",
+2.24,
+3.2
+],
+[
+" عليهم",
+3.2,
+4.12
+],
+[
+" غير",
+4.12,
+4.68
+],
+[
+" المغضوب",
+4.68,
+5.7
+],
+[
+" عليهم",
+5.7,
+6.9
+],
+[
+" ولدظالين",
+6.9,
+11.3
+]
+]
+}
+}
+]
+}
