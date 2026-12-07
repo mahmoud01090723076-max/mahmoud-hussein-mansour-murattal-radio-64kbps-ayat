@@ -1,0 +1,176 @@
+{
+ "what": "the 026 re-cut: 14 wrong boundaries in surah 026, all in part 37, repaired by re-cutting 27 files. This is the only event in this build that changed delivered audio after it was delivered, so it is recorded here rather than left as narrative in the README",
+ "when": "2026-12-06, pushed on branch w17 and merged to main the same morning",
+ "reported_by": "the 026 lane (w17) in its message of 2026-12-06 09:36 EET, which corrected its own earlier count of sixteen; fourteen is the boundary count and twenty-seven is the file count, because 026189 is the second file of 188|189 and the first of 189|190",
+ "cause": "the cut plan took ASR segment boundaries as ayah boundaries, so the cut fell at a word end or inside a madd instead of inside a silence. No boundary screen saw it, because the position was right and the identity was right; only reading each file whole saw it",
+ "boundaries": [
+  "62|63",
+  "102|103",
+  "108|109",
+  "120|121",
+  "126|127",
+  "138|139",
+  "144|145",
+  "157|158",
+  "163|164",
+  "168|169",
+  "179|180",
+  "182|183",
+  "188|189",
+  "189|190"
+ ],
+ "boundaries_note": "all fourteen in part 37; none in part 36",
+ "files_recut": [
+  "026062",
+  "026063",
+  "026102",
+  "026103",
+  "026108",
+  "026109",
+  "026120",
+  "026121",
+  "026126",
+  "026127",
+  "026138",
+  "026139",
+  "026144",
+  "026145",
+  "026157",
+  "026158",
+  "026163",
+  "026164",
+  "026168",
+  "026169",
+  "026179",
+  "026180",
+  "026182",
+  "026183",
+  "026188",
+  "026189",
+  "026190"
+ ],
+ "files_recut_count": 27,
+ "evidence_after": {
+  "sample_counts": "219 of 228 files match their span row exactly; the other 9 differ by less than one mp3 frame (1,152 samples). Re-measured here from the delivered files against work/raw_026.json (that file lives on branch s4-026-033, not on main). The per-file deltas are not restated: the lane's numbers came from decoded sample counts and this check used container durations, and the two do not agree file by file, so only the count is carried",
+  "boundaries_quiet": "14 of 14 boundaries measured now with work/tools/seamcont.py's own frames and voiced-run walk: every one quiet on both sides, 0 flagged. Loudest boundary side 0.00228 at 62|63, against a -40 dBFS line of 0.01",
+  "rows": [
+   {
+    "boundary": "62|63",
+    "tail_rms": 0.00165,
+    "head_rms": 0.00228,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "102|103",
+    "tail_rms": 0.00083,
+    "head_rms": 0.00094,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "108|109",
+    "tail_rms": 0.0009,
+    "head_rms": 0.00113,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "120|121",
+    "tail_rms": 0.00105,
+    "head_rms": 0.00135,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "126|127",
+    "tail_rms": 0.00146,
+    "head_rms": 0.00102,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "138|139",
+    "tail_rms": 0.00078,
+    "head_rms": 0.00086,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "144|145",
+    "tail_rms": 0.00098,
+    "head_rms": 0.00083,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "157|158",
+    "tail_rms": 0.00091,
+    "head_rms": 0.00096,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "163|164",
+    "tail_rms": 0.00089,
+    "head_rms": 0.00074,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "168|169",
+    "tail_rms": 0.00152,
+    "head_rms": 0.00158,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "179|180",
+    "tail_rms": 0.00045,
+    "head_rms": 0.00078,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "182|183",
+    "tail_rms": 0.00223,
+    "head_rms": 0.00151,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "188|189",
+    "tail_rms": 0.00113,
+    "head_rms": 0.00076,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   },
+   {
+    "boundary": "189|190",
+    "tail_rms": 0.00102,
+    "head_rms": 0.00086,
+    "tail_run_s": 0,
+    "head_run_s": 0,
+    "flagged": false
+   }
+  ]
+ },
+ "read_evidence": {
+  "surah_level": "work/graded_wf_026.json (branch s4-026-033): 228 rows, 227 graded, 222 first edges ok, 226 last edges ok, 221 both, 6 unexplained (5 first, 1 last)",
+  "limit": "the read finding that justified each individual re-cut is not stored per boundary. The report named the cause and the boundary list; what the tree holds per boundary is the span row and, after the re-cut, this measurement. A later auditor should read that as a limit of this record, not as missing files"
+ },
+ "instrument_for_the_measurement": "work/tools/seamcont.py, 100 ms RMS frames over the last and first 6 s, 16 kHz mono, QUIET_RMS 0.01 (-40 dBFS) stated in that file, voiced run walked back uncapped"
+}
