@@ -1,14 +1,17 @@
 {
  "file": "019023",
- "question": "the read has ~3 s of voiced audio after the ayah's last word",
- "measured": {
-  "ayah_last_word": "نسيا (019:23)",
-  "read_of_the_file": "نسيا ends 15.16 s; then 'من' 15.16-16.68 and 'سيا' 16.68-18.16",
-  "envelope": "voiced to 18.37 s; file ends 19.215 s (0.845 s tail silence)",
-  "window_14.0_18.6": "تنسي من سيا",
-  "window_15.0_19.3": "جمال سيا",
-  "next_file_019024_head": "فنادها من تحت - the opening of 019:24, read cleanly",
-  "seam": "019023 ends at master 1328.215 s and 019024 starts at 1328.215 s: overlap 0 ms, no gap"
- },
- "reading": "Two windowed reads of the same stretch render it differently and neither is the next ayah's opening, which 019024 carries cleanly from the same master second. The most likely content is a repeat of the last word or a breath before the pause. It is not a gap, not an overlap, and not evidence of a wrong cut. Settled by ear, not by a third recogniser pass."
+ "ayah": "019:23 - ... وَكُنتُ نَسْيًا مَّنسِيًّا",
+ "verdict": "cleared on concatenation (rule 126). Not a late cut, not a surplus word, not a cut fault.",
+ "why": "the read's three final tokens concatenate to the ayah's own last two words: نسيا + من + سيا = نسيا منسيا. The recogniser split منسيا into two tokens, من and سيا, so surplus.py counted two tokens past the ayah's last word where the audio carries one word.",
+ "tokens": [
+  {"token": "نسيا", "start_s": 14.32, "end_s": 15.16, "reference_word": "نسيا"},
+  {"token": "من", "start_s": 15.16, "end_s": 16.68, "reference_word": "منسيا (first part)"},
+  {"token": "سيا", "start_s": 16.68, "end_s": 18.18, "reference_word": "منسيا (second part)"}
+ ],
+ "reference_words": ["نسيا", "منسيا"],
+ "envelope": "voiced to 18.37 s, file ends 19.215 s (0.845 s of tail silence)",
+ "seam": "019023 ends at master 1328.215 s and 019024 starts at 1328.215 s: overlap 0 ms, no gap",
+ "instrument": "faster-whisper 1.2.1, model small, int8, CPU, language ar, beam 1, word_timestamps on, vad_filter off passed explicitly, thresholds at defaults, unpadded, whole file",
+ "record": "the only row in 346 that looked like a late cut and was not; the other three candidates died on the envelope, two of them also on concatenation",
+ "lesson": "a late-cut candidate is a claim about words, and surplus.py counts tokens: every candidate must be concatenated back into words before it is called a fault."
 }
