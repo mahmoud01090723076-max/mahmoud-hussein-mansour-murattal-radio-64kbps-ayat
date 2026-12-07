@@ -158,14 +158,14 @@
  {
   "part": 20,
   "refno": "11356966",
-  "decoded_s": 1792.56,
-  "sha1_12": null,
-  "bytes": null,
-  "mode": "cleared",
+  "decoded_s": 1792.549,
+  "sha1_12": "7fdf9c53533a",
+  "bytes": 28681389,
+  "mode": "gated+cleared",
   "at": null,
-  "source": "master_rejections.json",
+  "source": "spans_010.json",
   "catalogue_s": 1793,
-  "delta_s": -0.44
+  "delta_s": -0.451
  },
  {
   "part": 21,

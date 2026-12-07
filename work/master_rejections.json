@@ -81,5 +81,73 @@
    "at": null,
    "note": "refetched to within 0.5 s of the catalogue on the first gated attempt, plain path (S3); exact decoded duration not in the delivered record"
   }
+ },
+ {
+  "part": 44,
+  "refno": "11356952",
+  "file": "11356952.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 1613.989,
+  "catalogue_s": 1780,
+  "why": "short: decoded 1613.989 s against catalogue 1780 s",
+  "mode": "plain",
+  "at": null,
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+  }
+ },
+ {
+  "part": 45,
+  "refno": "11356922",
+  "file": "11356922.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 983.989,
+  "catalogue_s": 1629,
+  "why": "short: decoded 983.989 s against catalogue 1629 s",
+  "mode": "plain",
+  "at": null,
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+  }
+ },
+ {
+  "part": 46,
+  "refno": "11356949",
+  "file": "11356949.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 573.997,
+  "catalogue_s": 1745,
+  "why": "short: decoded 573.997 s against catalogue 1745 s",
+  "mode": "plain",
+  "at": null,
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+  }
+ },
+ {
+  "part": 47,
+  "refno": "11356958",
+  "file": "11356958.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 453.997,
+  "catalogue_s": 1772,
+  "why": "short: decoded 453.997 s against catalogue 1772 s",
+  "mode": "plain",
+  "at": null,
+  "resolved": {
+   "decoded_s": null,
+   "at": null,
+   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+  }
  }
 ]

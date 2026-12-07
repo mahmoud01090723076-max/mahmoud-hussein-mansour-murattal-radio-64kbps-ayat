@@ -17,6 +17,8 @@ Re-grade the stored edges against the grading standard adopted from the Minshawi
 Usage: python3 work/tools/grade_wf.py 018,019,020
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import readfmt
 from collections import Counter
 
 ROOT = os.environ.get('SPANROOT', '/tmp/w13')
@@ -117,16 +119,16 @@ def expected(name, ref):
     return toks
 
 
-def read_tokens(name, ed='128'):
-    p = os.path.join(ROOT, 'work', 'mainread', ed, name + '.json')
+def read_tokens(name, ed='128', reads='mainread'):
+    """readfmt.load_words understands every shape in the tree: the slices' bare list of word
+    objects, the object with a words key that readstd.py and readfile.py emit, and a bare list of
+    strings. It raises ReadFormatError with the path and the shape it found rather than an
+    AttributeError, because a traceback on the fleet's own reader is what makes a lane change
+    instrument without saying so."""
+    p = os.path.join(ROOT, 'work', reads, ed, name + '.json')
     if not os.path.exists(p):
         return None
-    out = []
-    for x in json.load(open(p, encoding='utf-8')):
-        w = (x.get('w') or '').strip()
-        if norm(w):
-            out.append(w)
-    return out
+    return readfmt.load_words(p, norm)
 
 
 def main():

@@ -82,6 +82,14 @@ def main():
             if not d:
                 continue
             k = (e.get('part'), e.get('refno'))
+            prev = gates.get(k)
+            if prev and prev.get('sha1_12'):
+                # a gate already measured this part from a span table: keep its bytes and sha, and
+                # only fill what it lacks. A cleared entry must never clobber a measurement, or the
+                # record loses the sha1 that lets the master be re-checked without a re-read.
+                prev.setdefault('at', (res or {}).get('at'))
+                prev['mode'] = 'gated+cleared'
+                continue
             gates[k] = {'part': e.get('part'), 'refno': e.get('refno'), 'decoded_s': d,
                         'sha1_12': None, 'bytes': None, 'mode': 'cleared',
                         'at': (res or {}).get('at'), 'source': 'master_rejections.json'}
