@@ -1,10 +1,10 @@
 {
  "complete": false,
  "source": "Mansour Egyptian Radio, 59 parts per README (both editions), so 58 internal part ends = 58 pairs = 116 files. The earlier 67/134 came from the 68-part Minshawi build and does not apply here.",
- "scope": "Only the 4 parts that cover surahs 018-020 are listed (11356967, 11356964, 11356968, 11356965). The span tables for the other parts are not on the worker box that built this file, so 54 of the 58 part ends are NOT in this file and have not been read by this worker.",
+ "scope": "Only the part ends that fall inside surahs 018-020 are listed: parts 29|30, 30|31, 31|32 (refnos 11356967, 11356964, 11356968 end; 11356964, 11356968, 11356965 open). Every other part end (55 of 58) is NOT in this file and was not read by this worker. Part numbers are from work/parts_manifest.json.",
  "closing_phrase_finding": {
   "rule": "README: the isti'adha and the closing phrase (صدق الله العظيم) at each part's start and end are deleted; a part-end file that carries it is the fault.",
-  "evidence": "In the masters, 3 of the 4 part ends in this range carry the closing (11356967, 11356964, 11356968); 11356965 runs to the end of surah 020 and has no closing in its span table. In the repo files 0 of 4 carry it. This is 4 of 58 part ends, not the whole source."
+  "evidence": "In the masters, 3 of 3 part ends in this range carry the closing phrase (parts 29, 30, 31); in the repo files 0 of 3 carry it. This is 3 of 58 part ends, not the whole source."
  },
  "rows": [
   {
@@ -18,7 +18,9 @@
    "next_opening_ayah": "18:50",
    "next_opening_is_first_ayah_of_surah": false,
    "next_opening_has_phrase": false,
-   "note": "tight trail: file ends 1743.24, master silence after the last word 1742.9-1744.0 (midpoint 1743.45), so the cut is 0.2 s before the midpoint, inside the silence, not a dip cut; trailing silence 0.31 s at -40 dB"
+   "note": "tight trail: file ends 1743.24, master silence after the last word 1742.9-1744.0 (midpoint 1743.45), so the cut is 0.2 s before the midpoint, inside the silence, not a dip cut; trailing silence 0.31 s at -40 dB",
+   "part_number": 29,
+   "next_part_number": 30
   },
   {
    "part": "11356964",
@@ -30,7 +32,9 @@
    "next_opening_file": "019056",
    "next_opening_ayah": "19:56",
    "next_opening_is_first_ayah_of_surah": false,
-   "next_opening_has_phrase": false
+   "next_opening_has_phrase": false,
+   "part_number": 30,
+   "next_part_number": 31
   },
   {
    "part": "11356968",
@@ -42,22 +46,12 @@
    "next_opening_file": "020099",
    "next_opening_ayah": "20:99",
    "next_opening_is_first_ayah_of_surah": false,
-   "next_opening_has_phrase": false
-  },
-  {
-   "part": "11356965",
-   "end_file": "020135",
-   "end_ayah": "20:135",
-   "end_is_last_ayah_of_surah": true,
-   "end_has_phrase": false,
-   "master_has_closing": false,
-   "next_opening_file": "021000",
-   "next_opening_ayah": "21:basmala",
-   "next_opening_is_first_ayah_of_surah": true,
-   "next_opening_has_phrase": null,
-   "note": "opening file 021000 is outside this worker's range and was not read here"
+   "next_opening_has_phrase": false,
+   "part_number": 31,
+   "next_part_number": 32
   }
  ],
- "unread_here": "The opening of part 11356967 (surah 017) and every part outside 018-020 were not read by this worker.",
- "provenance_observation": "The Mansour repos (both editions) carry no span tables: only README.md, notes/EXCEPTIONS.md, work/part_boundaries.json (this file) and the mp3s on main, and README.md alone on every worker branch. The Minshawi repos carry work/spans_XXX.json for every surah. Without the workers' own boxes, the Mansour cuts cannot be re-verified by anyone, which is a provenance defect in the delivered product and not just a gap in this audit. Observed from git ls-tree on origin/main and every origin/w* branch of BOTH the 128k and the 64k repos (trees matched; 64k has 24 remote refs listed, same names as 128k)."
+ "unread_here": "The opening of part 29 (surah 017) and every part end outside 018-020 were not read by this worker. 020135 and 021000 are not a part boundary.",
+ "provenance_observation": "The Mansour repos (both editions) carry no span tables: only README.md, notes/EXCEPTIONS.md, work/part_boundaries.json (this file) and the mp3s on main, and README.md alone on every worker branch. The Minshawi repos carry work/spans_XXX.json for every surah. Without the workers' own boxes, the Mansour cuts cannot be re-verified by anyone, which is a provenance defect in the delivered product and not just a gap in this audit. Observed from git ls-tree on origin/main and every origin/w* branch of BOTH the 128k and the 64k repos (trees matched; 64k has 24 remote refs listed, same names as 128k).",
+ "rows_note": "Row for 020135|021000 removed: part 11356965 is part 32 (20:99 to 21:86 per work/parts_manifest.json), so 020135 is a surah end inside a part, not a part end. The real end of part 32 is 021086, outside this worker's range and not read."
 }
