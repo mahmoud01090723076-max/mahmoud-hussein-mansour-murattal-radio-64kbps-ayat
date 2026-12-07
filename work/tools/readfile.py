@@ -35,7 +35,7 @@ import hashlib, json, os, sys, time, urllib.request
 ROOT = os.environ.get('SPANROOT', '/tmp/w13')
 ED = os.environ.get('ED', '128')
 REPO = os.environ.get('REPO', 'mahmoud01090723076-max/mahmoud-hussein-mansour-murattal-radio-%skbps-ayat' % ED)
-OUT = os.path.join(ROOT, 'work', 'mainread', ED)
+OUT = os.path.join(ROOT, 'work', os.environ.get('READOUT', 'mainread'), ED)
 CACHE = os.path.join(ROOT, 'work', 'mainread', '_src', ED)
 RAW = 'https://raw.githubusercontent.com/%s/main/%%s.mp3' % REPO
 INSTRUMENT = ("faster-whisper 1.2.1, model small, int8, CPU, language ar, beam 1, word_timestamps on, condition_on_previous_text off passed explicitly, vad_filter off passed explicitly, no_speech_threshold and log_prob_threshold at their defaults, unpadded, one whole-file read per delivered file")
@@ -83,6 +83,9 @@ def main():
             names = sorted(f[:-4] for f in os.listdir(local) if f.startswith(surah) and f.endswith('.mp3'))
         else:
             names = [surah + '%03d' % a for a in range(0, 300)]
+        only = os.environ.get('READFILE_ONLY')
+        if only:
+            names = [n for n in names if n in set(x.strip() for x in only.split(','))]
         todo += [n for n in names if not os.path.exists(os.path.join(OUT, n + '.json'))]
     print('%d to read' % len(todo), flush=True)
     if not todo:

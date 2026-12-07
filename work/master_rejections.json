@@ -1,5 +1,107 @@
 [
  {
+  "part": 16,
+  "refno": "11356930",
+  "file": "11356930.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 1574.005,
+  "catalogue_s": 1789,
+  "why": "short: decoded 1574.005 s against catalogue 1789 s",
+  "mode": "plain",
+  "at": null,
+  "resolved": {
+   "decoded_s": 1788.493,
+   "at": null,
+   "note": "S1 refetched; kept master decoded at 1788.493 s (delta -0.507)"
+  }
+ },
+ {
+  "part": 17,
+  "refno": "11356932",
+  "file": "11356932.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 434.005,
+  "catalogue_s": 1715,
+  "why": "short: decoded 434.005 s against catalogue 1715 s",
+  "mode": "reconnect",
+  "at": null,
+  "resolved": {
+   "decoded_s": 1715.437,
+   "at": null,
+   "note": "S1 refetched; kept master decoded at 1715.437 s (delta 0.437)"
+  }
+ },
+ {
+  "part": 17,
+  "refno": "11356932",
+  "file": "11356932.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 1553.989,
+  "catalogue_s": 1715,
+  "why": "short: decoded 1553.989 s against catalogue 1715 s",
+  "mode": "plain",
+  "at": null,
+  "resolved": {
+   "decoded_s": 1715.437,
+   "at": null,
+   "note": "S1 refetched; kept master decoded at 1715.437 s (delta 0.437)"
+  }
+ },
+ {
+  "part": 18,
+  "refno": "11356909",
+  "file": "11356909.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 134.005,
+  "catalogue_s": 1741,
+  "why": "short: decoded 134.005 s against catalogue 1741 s",
+  "mode": "plain",
+  "at": null,
+  "resolved": {
+   "decoded_s": 1740.613,
+   "at": null,
+   "note": "S1 refetched; kept master decoded at 1740.613 s (delta -0.387)"
+  }
+ },
+ {
+  "part": 18,
+  "refno": "11356909",
+  "file": "11356909.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 1004.005,
+  "catalogue_s": 1741,
+  "why": "short: decoded 1004.005 s against catalogue 1741 s",
+  "mode": "reconnect",
+  "at": null,
+  "resolved": {
+   "decoded_s": 1740.613,
+   "at": null,
+   "note": "S1 refetched; kept master decoded at 1740.613 s (delta -0.387)"
+  }
+ },
+ {
+  "part": 18,
+  "refno": "11356909",
+  "file": "11356909.mp3",
+  "bytes": null,
+  "sha1_12": null,
+  "decoded_s": 1559.005,
+  "catalogue_s": 1741,
+  "why": "short: decoded 1559.005 s against catalogue 1741 s",
+  "mode": "reconnect+fresh-url",
+  "at": null,
+  "resolved": {
+   "decoded_s": 1740.613,
+   "at": null,
+   "note": "S1 refetched; kept master decoded at 1740.613 s (delta -0.387)"
+  }
+ },
+ {
   "part": 20,
   "refno": "11356966",
   "bytes": 11272192,
@@ -94,9 +196,9 @@
   "mode": "plain",
   "at": null,
   "resolved": {
-   "decoded_s": null,
+   "decoded_s": 1779.517,
    "at": null,
-   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+   "note": "S5 decoded the kept file: 1779.517 s against catalogue 1780 s"
   }
  },
  {
@@ -111,9 +213,9 @@
   "mode": "plain",
   "at": null,
   "resolved": {
-   "decoded_s": null,
+   "decoded_s": 1629.109,
    "at": null,
-   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+   "note": "S5 decoded the kept file: 1629.109 s against catalogue 1629 s"
   }
  },
  {
@@ -128,9 +230,9 @@
   "mode": "plain",
   "at": null,
   "resolved": {
-   "decoded_s": null,
+   "decoded_s": 1745.437,
    "at": null,
-   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+   "note": "S5 decoded the kept file: 1745.437 s against catalogue 1745 s"
   }
  },
  {
@@ -145,9 +247,9 @@
   "mode": "plain",
   "at": null,
   "resolved": {
-   "decoded_s": null,
+   "decoded_s": 1771.741,
    "at": null,
-   "note": "refetched to within 0.5 s of the catalogue (S5); exact clearing duration not in the delivered record"
+   "note": "S5 decoded the kept file: 1771.741 s against catalogue 1772 s"
   }
  }
 ]

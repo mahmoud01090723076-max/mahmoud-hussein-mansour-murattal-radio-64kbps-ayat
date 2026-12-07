@@ -153,7 +153,80 @@
   "at": null,
   "source": "spans_005.json",
   "catalogue_s": 1665,
-  "delta_s": -0.443
+  "delta_s": -0.443,
+  "confirmed_by": "S1 ffmpeg decode of the cached master"
+ },
+ {
+  "part": 14,
+  "refno": "11356923",
+  "decoded_s": 1781.989,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S1 ffmpeg decode of the cached master",
+  "catalogue_s": 1782.0,
+  "delta_s": -0.011
+ },
+ {
+  "part": 15,
+  "refno": "11356910",
+  "decoded_s": 1769.941,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S1 ffmpeg decode of the cached master",
+  "catalogue_s": 1770.0,
+  "delta_s": -0.059
+ },
+ {
+  "part": 16,
+  "refno": "11356930",
+  "decoded_s": 1788.493,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S1 ffmpeg decode of the cached master",
+  "catalogue_s": 1789.0,
+  "delta_s": -0.507
+ },
+ {
+  "part": 17,
+  "refno": "11356932",
+  "decoded_s": 1715.437,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S1 ffmpeg decode of the cached master",
+  "catalogue_s": 1715.0,
+  "delta_s": 0.437
+ },
+ {
+  "part": 18,
+  "refno": "11356909",
+  "decoded_s": 1740.613,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S1 ffmpeg decode of the cached master",
+  "catalogue_s": 1741.0,
+  "delta_s": -0.387
+ },
+ {
+  "part": 19,
+  "refno": "11356913",
+  "decoded_s": null,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "not-fetched",
+  "at": null,
+  "source": "S1: not fetched yet",
+  "catalogue_s": 1674,
+  "delta_s": null
  },
  {
   "part": 20,
@@ -315,6 +388,18 @@
   "source": "spans_020.json",
   "catalogue_s": 1786,
   "delta_s": -0.315
+ },
+ {
+  "part": 43,
+  "refno": "11356959",
+  "decoded_s": 1639.165,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S5 decode of the kept master",
+  "catalogue_s": 1639.0,
+  "delta_s": 0.165
  },
  {
   "part": 48,
