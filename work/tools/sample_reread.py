@@ -154,6 +154,11 @@ def main():
             if rhead == BASM:
                 refw = refw[4:] or refw
         first_ok, last_ok = ok(heard[0], refw[0]), ok(heard[-1], refw[-1])
+        # rule 113: muqatta'at is heard as letter names, so the opening ayah of a surah that begins
+        # with it is excluded from an edge count rather than scored as a mismatch
+        if name in MUSKIL:
+            out.append({'file': name, 'status': 'excluded: muqatta\'at (rule 113)'})
+            continue
         old = next((r for r in rows if str(r.get('file')) == name), {})
         old_first = old.get('first_class') or old.get('shape_first')
         old_last = old.get('last_class') or old.get('shape_last')

@@ -161,3 +161,13 @@ Two consequences belong in the same place. The ladder is sound against it - a sy
 ## A lane without push credentials is a working arrangement, not a gap
 
 S5 cannot push: its credentials are blocked, so its slice arrives as local commits and files that are applied here, with a local hash per surah. That is how this lane delivers, and the record says so, so that a later reader does not find a slice apparently missing from main and conclude it was never done.
+
+## One list, one file: the sampler's exclusions
+
+`muqattaat.json` holds the 29 openings that rule 113 excludes, and `grade_wf.py`, `rule122.py` and `sample_reread.py` all load it instead of carrying their own tuple (they carried `{'019001', '020001'}`, the two openings that happened to be in one slice). The list is derived from the reference, not written from memory: for each of the 29 surahs, ayah 1 with the four-token basmala stripped, the leading letters of the first remaining token must be 1 to 5 letters drawn from the 14 muqatta'at letters. Two wrong derivations are kept in the file's `method` note because they explain why this is a file and not a test: a letter set that omitted ص gave 17 openings, and the letter test alone with the set corrected gave 45, because short ordinary words (عم، قل، أنا) pass it.
+
+The other exclusions the sampler applies are listed in the build README under «كل استثناء يطبّقه المُعاين، في موضع واحد», together with the rule that an exclusion added after a row has been seen is written there with the row that prompted it.
+
+## Durations: `durations.py`
+
+The two editions compared file by file to edge lane 002's procedure: basename pairing with the sets asserted equal before anything is measured, the audio stream's own duration through PyAV with the container duration only as a same-branch fallback (never one against the other), sample rate and bitrate asserted, the tolerance stated before the measurement, and an ffprobe cross-check of one pair per surah. On the delivered corpus it returns 6,348 pairs, max |delta| 0.000000 s, 0 files with any difference, and sums identical to the last float digit. Run `R128=/path/128 R64=/path/64 python3 work/tools/durations.py`; it writes `work/durations_both_editions.json`.

@@ -23,7 +23,17 @@ from collections import Counter
 
 ROOT = os.environ.get('SPANROOT', '/tmp/w13')
 DIAC = re.compile(r'[\u0610-\u061A\u064B-\u065F\u0653-\u0655\u0670\u06D6-\u06ED\u0640]')
-MUSKIL = {'019001', '020001'}          # rule 113
+
+def _muskil():
+    """rule 113 openings, read from work/tools/muqattaat.json so the list is one list in one file.
+    The file names the reference and its sha256 and the method that produced it."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'muqattaat.json')
+    d = json.load(open(p, encoding='utf-8'))
+    return set(d['openings'])
+
+
+MUSKIL = _muskil()          # rule 113, the list is work/tools/muqattaat.json
+
 BISM = ['بسم', 'الله', 'الرحمن', 'الرحيم']
 
 
