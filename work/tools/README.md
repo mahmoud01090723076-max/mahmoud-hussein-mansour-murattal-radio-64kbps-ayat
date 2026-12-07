@@ -98,3 +98,23 @@ The phrase is a Whisper artefact, and silence under it does prove a hallucinatio
 So **no surplus at a tail authorises a re-cut on its own.** The envelope decides whether anything is there and the tail-window read decides whose words they are. Neither of those is re-cut authority either: the only authority is a word missing from a file that turns up at the head of the next one, allowing that head to be a recognised split or fusion of its own reference word, and Main approves those himself.
 
 Worked clearance, 018110: شكرا at 30.00 s and لكم at 30.64 s with the file running to 30.672 s, real speech ending at 12.7 s on واحد, and the ayah's last word أحدا absent from the whole-file read. That is the silence case, so it is a hallucination, and the row is cleared because a window over 12.4 s to the end recovered the entire missing half and ended on أحد at 28.78-29.56 s with speech to 30.01 s in the envelope. A row whose window does not recover the ayah's last word goes to the seam test, not to a class.
+
+## Head-edge failures: two shapes, each confirmed twice
+
+Neither shape is a cut, and neither should be opened as one.
+- two words fused into a single token: 003111 ليضركم for لن يضروكم, and 003117 مسلما for مثل ما;
+- one word whose ending the reader re-rendered: 004002 واتل for واتوا, and 004074 فالنقات for فليقاتل.
+
+Both shapes leave the last edge exact. They are the reader.
+
+## A pass on these rows is not evidence of a clean cut
+
+In the 003-004 pass, 7 of 294 rows are not distinguishable from the next ayah by the edge test, and 3 of those only through a next-ayah edge word of three letters or fewer: 003098 (قل), 003144 (وما), 004092 (ومن). The full list is 003001, 003098, 003144, 003145, 004011, 004037, 004092. Subtract them before quoting any coverage number taken from that table.
+
+## A tail surplus is settled by a second reader, not by argument
+
+004090 is the clean instance: a whole-file read with both edges exact, 36 of 36, no surplus, last token سبيلا, and one 7.06 s token at the tail - the drawn-out سبيلا - matching the envelope of 58.90-60.09 s at -24.2 dB voiced. So the شكرا لكم there is one reader's split of the tail, and a second reader on the same audio did not produce it. When a tail looks wrong, the cheapest answer is another reader on the same audio, and the window is what says whose words they are.
+
+## The reference behind a table is part of the table
+
+The 003-004 edge table was graded on `tools/text_tokens.json`, sha256 8a864b98 (built with --dagger-alif), while the certified sample and the 001-002 reads were graded on `quran-uthmani.txt`, sha256 bf4f57b9. Both fold the dagger alef correctly, so both are valid instruments, but a row graded on one is not comparable by count with a row graded on the other: re-score its stored token list instead.
