@@ -38,10 +38,53 @@
   "rows": 201,
   "peak_ratio_min_128k": 4.959
  },
- "part_end_tails": {},
+ "part_end_tails": {
+  "11356931": {
+   "part": 5,
+   "last_file": "003032",
+   "file_end_s": 1691.742,
+   "tail_s": 4.351,
+   "audio": {
+    "samples": 69616,
+    "rms": 0.0403,
+    "peak": 0.2145,
+    "frames_over_0.02": 63,
+    "frames": 85
+   },
+   "note": "voiced audio in part 5 after its last ayah file 003032 and in no delivered file of it: the closing phrase the build deletes by convention. Measured acoustically, not transcribed."
+  },
+  "11356918": {
+   "part": 6,
+   "last_file": "003108",
+   "file_end_s": 1724.14,
+   "tail_s": 4.401,
+   "audio": {
+    "samples": 70416,
+    "rms": 0.05045,
+    "peak": 0.3477,
+    "frames_over_0.02": 61,
+    "frames": 86
+   },
+   "note": "voiced audio in part 6 after its last ayah file 003108 and in no delivered file of it: the closing phrase the build deletes by convention. Measured acoustically, not transcribed."
+  },
+  "11356935": {
+   "part": 7,
+   "last_file": "003185",
+   "file_end_s": 1739.8,
+   "tail_s": 4.245,
+   "audio": {
+    "samples": 67920,
+    "rms": 0.03477,
+    "peak": 0.2492,
+    "frames_over_0.02": 34,
+    "frames": 82
+   },
+   "note": "voiced audio in part 7 after its last ayah file 003185 and in no delivered file of it: the closing phrase the build deletes by convention. Measured acoustically, not transcribed."
+  }
+ },
  "surah_join": {
   "from_prev": "002286 ends at 986.675 s; 003000 starts at 986.650 s; delta -400 samples",
-  "to_next": "pending: surah 004 not measured yet"
+  "to_next": "003200 ends at 392.470 s; 004000 starts at 392.470 s; delta 0 samples"
  },
  "unassigned_audio": [],
  "complete": true,
