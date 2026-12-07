@@ -339,7 +339,7 @@
   "source": "spans_017.json",
   "catalogue_s": 1803,
   "delta_s": 0.325,
-  "confirmed_by": "S2 write_surah register + fetch_gated gate, two independent measurements of the same file"
+  "confirmed_by": "S2 write_surah register + fetch_gated gate, two independent measurements of the same file; S3 measured the same file at 1803.325 s, the same number"
  },
  {
   "part": 29,
@@ -351,7 +351,8 @@
   "at": null,
   "source": "spans_017.json",
   "catalogue_s": 1748,
-  "delta_s": -0.115
+  "delta_s": -0.115,
+  "confirmed_by": "; S3 measured the same file at 1747.885 s, the same number"
  },
  {
   "part": 30,
@@ -387,7 +388,44 @@
   "at": null,
   "source": "spans_020.json",
   "catalogue_s": 1786,
-  "delta_s": -0.315
+  "delta_s": -0.315,
+  "confirmed_by": "; S3 measured the same file at 1785.685 s, the same number"
+ },
+ {
+  "part": 33,
+  "refno": "11356954",
+  "decoded_s": 1742.965,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S3 delivered gate (ffmpeg on the file it cut from)",
+  "catalogue_s": 1743,
+  "delta_s": -0.035
+ },
+ {
+  "part": 34,
+  "refno": "11356956",
+  "decoded_s": 1802.869,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S3 delivered gate (ffmpeg on the file it cut from)",
+  "catalogue_s": 1803,
+  "delta_s": -0.131
+ },
+ {
+  "part": 35,
+  "refno": "11356951",
+  "decoded_s": 1734.565,
+  "sha1_12": null,
+  "bytes": null,
+  "mode": "gated",
+  "at": null,
+  "source": "S3 delivered gate (ffmpeg on the file it cut from)",
+  "catalogue_s": 1735,
+  "delta_s": -0.435
  },
  {
   "part": 43,
