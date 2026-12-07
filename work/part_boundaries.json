@@ -59,5 +59,5 @@
   }
  ],
  "unread_here": "The opening of part 11356967 (surah 017) and every part outside 018-020 were not read by this worker.",
- "provenance_observation": "The Mansour repos (both editions) carry no span tables: only README.md, notes/EXCEPTIONS.md, work/part_boundaries.json (this file) and the mp3s. The Minshawi repos carry work/spans_XXX.json for every surah. Without the workers' own boxes, the Mansour cuts cannot be re-verified by anyone, which is a provenance defect in the delivered product and not just a gap in this audit. Observed from `git ls-tree` on origin/main and every origin/w* branch of the 128k repo on this worker's box; the 64k repo was not listed the same way here."
+ "provenance_observation": "The Mansour repos (both editions) carry no span tables: only README.md, notes/EXCEPTIONS.md, work/part_boundaries.json (this file) and the mp3s on main, and README.md alone on every worker branch. The Minshawi repos carry work/spans_XXX.json for every surah. Without the workers' own boxes, the Mansour cuts cannot be re-verified by anyone, which is a provenance defect in the delivered product and not just a gap in this audit. Observed from git ls-tree on origin/main and every origin/w* branch of BOTH the 128k and the 64k repos (trees matched; 64k has 24 remote refs listed, same names as 128k)."
 }
