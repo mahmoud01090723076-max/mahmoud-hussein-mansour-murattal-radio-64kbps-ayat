@@ -1,0 +1,35 @@
+{
+ "instrument": "work/tools/seamcont.py, 100 ms RMS frames across the boundary, QUIET_RMS 0.02 stated in the file, 128k delivered files",
+ "population": "6122 internal seams (consecutive files inside one surah, basmala 000 files skipped)",
+ "rule": "a seam is flagged when the last frame of file N and the first frame of file N+1 are both voiced; it reports only and clears nothing",
+ "flagged": 3,
+ "per_part": {
+  "011": 1,
+  "040": 1,
+  "044": 1
+ },
+ "rows": [
+  {
+   "seam": "011109|011110",
+   "tail_voiced_s": 0.5,
+   "head_voiced_s": 0.5,
+   "tail_last_rms": 0.0435,
+   "head_first_rms": 0.0276
+  },
+  {
+   "seam": "040073|040074",
+   "tail_voiced_s": 0.5,
+   "head_voiced_s": 0.5,
+   "tail_last_rms": 0.0298,
+   "head_first_rms": 0.0364
+  },
+  {
+   "seam": "044034|044035",
+   "tail_voiced_s": 0.5,
+   "head_voiced_s": 0.5,
+   "tail_last_rms": 0.0568,
+   "head_first_rms": 0.0435
+  }
+ ],
+ "clean_control": "018 (109 seams), 019 (97) and 020 (134) are clean under the same instrument that flags 011109: 340 seams, 0 flagged"
+}
