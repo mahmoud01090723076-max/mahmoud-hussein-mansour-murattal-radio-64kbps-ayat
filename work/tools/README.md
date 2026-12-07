@@ -87,3 +87,15 @@ A master that passes is left alone; a master that fails leaves a row in `master_
 ## A tell that is not a fault: a long token inside the ayah
 
 A token longer than 3 s with both edges correct and both neighbours correct is a recogniser artefact, not a cut fault: it happens when two words are fused into one token, and the audio is continuous. Record it and do not open it. In 001-002's 225 rows, 42 carry such a token, the longest 002097 وهدى at 10.44 s and 002022 ماء at 10.72 s, and every one of them sits inside the ayah, none at an edge. The rule opens a row only when the long token is AT an edge, because there it can hide a missing or duplicated word.
+
+## شكرا لكم at a tail: three conditions, not one
+
+The one-condition form will produce a false clearance within a day. A hallucinated tail can MASK a real truncation, because the model fills silence at exactly the moment a read also loses words. So when the phrase appears at a tail, three things are checked and the row is only cleared when all three hold:
+
+1. **Hallucination test.** The phrase sits on silence: its token times come after the file's last real speech, not inside speech.
+2. **Completeness test.** The ayah's last word is present somewhere in the read, whole-file or in a window. If it is absent from the whole-file read, the row is not cleared on that read: read a window over the collapsed stretch first.
+3. **Truncation test.** The envelope's last speech time is consistent with the file's duration and with the ayah's expected length. If the audio stops well before the file ends, or covers materially less than the ayah needs, the row goes to the seam test.
+
+A row that fails 2 or 3 goes to the **seam test**, not to a class: does the part missing from this file appear at the head of the next file, allowing that head to be a recognised split or fusion of its own reference word? Only then is it a real defect.
+
+Worked example, 018110: شكرا at 30.00 s and لكم at 30.64 s with the file running to 30.672 s and real speech ending at 12.7 s on واحد - condition 1 passes. The ayah's last word أحدا is absent from the whole-file read - condition 2 fails, so the row is not cleared there. A window over 12.4 s to the end recovers the entire missing half of the ayah and ends on أحد at 28.78-29.56 s, and the envelope has speech to 30.01 s in a 30.672 s file - condition 3 passes. The verdict is a read collapse cleared on a windowed read (rule 115), the phrase is a silence hallucination, and nothing about the file is wrong.
