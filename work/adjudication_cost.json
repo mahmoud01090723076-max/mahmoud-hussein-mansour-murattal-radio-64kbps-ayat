@@ -1,0 +1,27 @@
+{
+ "what": "measured cost of running the three-test adjudication on a surah that has no spans table, so the coordinator can put a number to a full-mushaf pass",
+ "measured_on": "surah 096 in the Mansour 128k tree, 2026-12-07; 20 delivered files, the first 10 timed",
+ "instrument": "faster-whisper 1.2.1, small, int8, CPU, one thread, language ar, beam 1, word_timestamps on, vad_filter off, condition_on_previous_text off",
+ "model_load_s": 1.29,
+ "whole_file_read": {
+  "files_timed": 10,
+  "seconds_total": 33.51,
+  "seconds_per_file": 3.35,
+  "seconds_max_file": 3.5,
+  "mean_file_audio_s": 4.66,
+  "cpu_seconds_per_audio_minute": 43.2
+ },
+ "tail_window_read_s_mean": 3.22,
+ "flagged_row_rate": "28 of 344 graded rows in the certified slice (8.1%)",
+ "derived": {
+  "seconds_per_file_with_adjudication": 3.87,
+  "seconds_per_surah_of_20_files": 77,
+  "note": "the cost scales with audio, not with file count: at 43.2 CPU-seconds per audio minute, a surah whose files average 16.7 s (the mushaf average, 29 h of audio over 6,236 files) costs about 12 s per file"
+ },
+ "limits": [
+  "timed on short ayahs only; long-ayah surahs cost more per file in proportion to their audio",
+  "single-threaded; the work splits by surah with no shared state, so a fleet of boxes divides it linearly",
+  "the grading step after the read is text only and costs nothing measurable",
+  "a surah with no spans table still needs its reference tokens and its cut, both of which the tree already has"
+ ]
+}
