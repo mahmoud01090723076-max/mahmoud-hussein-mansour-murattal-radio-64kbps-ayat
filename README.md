@@ -132,7 +132,7 @@ Adopted verbatim as this build's grading standard. Rules 111-115 are quoted word
 
 Rule 110 in force: every read block keeps its token list, not only its count, so a disputed row can be re-derived instead of read again.
 
-Under this standard the certified sample of 018-020 grades: first word 333 of 344 (96.8%), last word 327 of 344 (95.1%), both edges 316 of 344 (91.9%). The 17 last-word mismatches that survive every class are named in `work/graded_wf_018_019_020.json`.
+Under this standard the certified sample of 018-020 grades: first word 333 of 344 (96.8%), last word 327 of 344 (95.1%), both edges 316 of 344 (91.9%). The 17 last-word mismatches that survive every class are named in `work/graded_wf_018_019_020.json`. All 28 were adjudicated on 2026-12-07 from the audio (17 last-word and 11 first-word): 28 read artifacts, 0 cut defects, 0 ayahs rebuilt; the two muqatta'at rows the instrument excludes by rule (019001, 020001) were checked the same way and their audio is intact. Row-by-row evidence in `work/adjudicated_018_020.json`.
 
 ## حدّ القطع المقيس
 
