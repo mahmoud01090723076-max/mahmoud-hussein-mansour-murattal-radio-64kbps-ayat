@@ -52,3 +52,26 @@ Reads the whole-file transcript in `work/mainread/128/<file>.json` and the refer
 This screen flags candidates, it does not pass or fail a file. A garbled or truncated last token is what a correctly cut file also produces, because the last word is heard with no following context; that is why the last token is never graded by itself. A candidate is settled on the envelope: is there speech in the file after the ayah's last word, or silence to the last sample.
 
 The reads must exist first: one whole-file read per delivered file, 128 kbps only, output `work/mainread/128/<file>.json` as a list of `{"w", "s", "e"}`.
+
+## The reference file, and its hash
+
+The reference for Mansour is `work/tools/quran-uthmani.txt`: 1,370,878 bytes, 6,264 lines (6,236 ayahs plus the basmalas), 77,881 words, 9,414 of them carrying a dagger alef, 9,838 occurrences.
+
+    sha256   bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8
+
+Check that hash at clone time, before a single row is graded. It is not `tools/text_tokens.json` and not any copy of it: three workers in the other build graded against a contaminated reference inherited from a working tree, and every rate they computed is void. A reference file is an instrument, and an instrument without a hash is a rumour.
+
+The dagger alef U+0670 is a LETTER, not a mark. `mktext.py --dagger-alif` converts it to a plain alef, and so does every normaliser in this directory (they convert before stripping marks). A normaliser that strips it compares the heard word against a word the reference does not spell, and manufactures mismatches of its own: in the other build that bug alone accounted for two thirds of a block's failures.
+
+Which screen output predates the fix, so nobody quotes it as a measurement:
+
+- `work/surplus_018.json`, `surplus_019.json`, `surplus_020.json` and `work/certified_018_019_020.json`: computed with the old normaliser that stripped the dagger alef, and with the pre-standard read (`work/mainread/`). Superseded.
+- `work/surplus_018_std.json`, `surplus_019_std.json`, `surplus_020_std.json` and `work/rule122_mainread_std.json`: computed with the fix, on the fleet-standard read (`work/mainread_std/`). These are the numbers to quote.
+
+## Re-validating a master that was already downloaded
+
+Yes: run the gate over the part again and it re-validates the file on disk before it downloads anything. If the file fails, the rejection is recorded with `mode: on-disk`, the file is removed, and the fetch proceeds through the three paths. So a slice that staged masters before the reconnect fix does not need to invent anything: point `fetch_gated.py` at the same `--out` directory and the existing files are checked, refused if short, and replaced.
+
+    python3 work/tools/fetch_gated.py --manifest work/parts_manifest.json --out parts/
+
+A master that passes is left alone; a master that fails leaves a row in `master_rejections.json` naming the part, the refno, the file, the byte size, the decoded duration, the catalogue duration and the mode that produced it.
