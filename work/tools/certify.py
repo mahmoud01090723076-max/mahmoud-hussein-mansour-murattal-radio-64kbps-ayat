@@ -9,6 +9,7 @@ DIAC = re.compile(r'[\u0610-\u061A\u064B-\u065F\u0653-\u0655\u0670\u06D6-\u06ED\
 def norm(w):
     if not w: return ''
     w = w.replace('\u0671', 'ا').replace('ٱ', 'ا').replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+    w = w.replace('\u0670', 'ا')      # dagger alef is a LETTER: mktext --dagger-alif converts it, it is not stripped
     w = DIAC.sub('', w); w = re.sub(r'[^\u0621-\u064A]', '', w)
     return w.replace('ى', 'ي').replace('ة', 'ه')
 

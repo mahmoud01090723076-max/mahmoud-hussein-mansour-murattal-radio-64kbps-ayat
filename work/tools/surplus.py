@@ -27,6 +27,7 @@ Usage:
 import json, os, re, sys, difflib
 
 ROOT = os.environ.get('SPANROOT', '/tmp/w13')
+SRC = os.environ.get('READSRC', 'mainread')   # mainread (old sample) or mainread_std (fleet standard)
 DIAC = re.compile(r'[\u0610-\u061A\u064B-\u065F\u0653-\u0655\u0670\u06D6-\u06ED\u0640]')
 FIELDS = ('surplus_count', 'surplus_tokens', 'reached_last_word',
           'last_speech_end_s', 'silence_after_speech_s')
@@ -36,6 +37,7 @@ def norm(w):
     if not w:
         return ''
     w = w.replace('\u0671', 'ا').replace('ٱ', 'ا').replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+    w = w.replace('\u0670', 'ا')      # dagger alef is a LETTER: mktext --dagger-alif converts it, it is not stripped
     w = DIAC.sub('', w)
     w = re.sub(r'[^\u0621-\u064A]', '', w)
     return w.replace('ى', 'ي').replace('ة', 'ه')
@@ -68,11 +70,13 @@ def expected(name, ref):
 
 
 def read_words(name, ed):
-    p = os.path.join(ROOT, 'work', 'mainread', ed, name + '.json')
+    p = os.path.join(ROOT, 'work', SRC, ed, name + '.json')
     if not os.path.exists(p):
         return None
     out = []
-    for x in json.load(open(p, encoding='utf-8')):
+    d = json.load(open(p, encoding='utf-8'))
+    ws = d['words'] if isinstance(d, dict) else d
+    for x in ws:
         w = (x.get('w') or '').strip()
         if not norm(w):
             continue
@@ -119,7 +123,7 @@ def main():
     table = json.load(open(tpath, encoding='utf-8')) if os.path.exists(tpath) else None
     rows = table['files'] if table else []
     dur = {r['file']: r.get('dur_s') for r in rows}
-    rdir = os.path.join(ROOT, 'work', 'mainread', ed)
+    rdir = os.path.join(ROOT, 'work', SRC, ed)
     names = sorted(f[:-5] for f in os.listdir(rdir)
                    if f.startswith(surah) and f.endswith('.json')) if os.path.isdir(rdir) else []
     out = {}
@@ -145,7 +149,8 @@ def main():
            'rule': ("surplus_count > 0 means the read heard words after the ayah's last word: the "
                     "signature of a file cut late. reached_last_word false means the read stopped "
                     "before the ayah's last word: an early-cut candidate, settled on the envelope.")}
-    json.dump(res, open(os.path.join(ROOT, 'work', 'surplus_%s.json' % surah), 'w'),
+    suf = '' if SRC == 'mainread' else '_std'
+    json.dump(res, open(os.path.join(ROOT, 'work', 'surplus_%s%s.json' % (surah, suf)), 'w'),
               ensure_ascii=False, indent=1)
     if write and table:
         for r in rows:

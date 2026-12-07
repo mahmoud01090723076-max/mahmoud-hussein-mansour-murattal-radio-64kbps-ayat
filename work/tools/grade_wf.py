@@ -29,6 +29,7 @@ def norm(w):
     if not w:
         return ''
     w = w.replace('\u0671', 'ا').replace('ٱ', 'ا').replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+    w = w.replace('\u0670', 'ا')      # dagger alef is a LETTER: mktext --dagger-alif converts it, it is not stripped
     w = DIAC.sub('', w)
     w = re.sub(r'[^\u0621-\u064A]', '', w)      # rule 114: marks and punctuation stripped
     return w.replace('ى', 'ي').replace('ة', 'ه')
