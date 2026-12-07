@@ -1,0 +1,601 @@
+{
+ "reciter": "الشيخ محمود حسين منصور",
+ "edition_note": "murattal only; mujawwad dropped by the owner",
+ "part_count": 59,
+ "total_duration_s": 102822,
+ "note": "part number = position in the catalogue order of the 59 murattal files, not a probe result",
+ "parts": [
+  {
+   "part": 1,
+   "refno": "11356924",
+   "duration_s": 1759,
+   "first_ayah": "001:1",
+   "last_ayah": "002:82",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 2,
+   "refno": "11356939",
+   "duration_s": 1776,
+   "first_ayah": "002:83",
+   "last_ayah": "002:147",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 3,
+   "refno": "11356907",
+   "duration_s": 1674,
+   "first_ayah": "002:148",
+   "last_ayah": "002:212",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 4,
+   "refno": "11356933",
+   "duration_s": 1758,
+   "first_ayah": "002:213",
+   "last_ayah": "002:259",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 5,
+   "refno": "11356931",
+   "duration_s": 1696,
+   "first_ayah": "002:260",
+   "last_ayah": "003:32",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 6,
+   "refno": "11356918",
+   "duration_s": 1729,
+   "first_ayah": "003:33",
+   "last_ayah": "003:108",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 7,
+   "refno": "11356935",
+   "duration_s": 1744,
+   "first_ayah": "003:109",
+   "last_ayah": "003:185",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 8,
+   "refno": "11356919",
+   "duration_s": 1760,
+   "first_ayah": "003:186",
+   "last_ayah": "004:42",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 9,
+   "refno": "11356920",
+   "duration_s": 1713,
+   "first_ayah": "004:43",
+   "last_ayah": "004:102",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 10,
+   "refno": "11356911",
+   "duration_s": 1674,
+   "first_ayah": "004:103",
+   "last_ayah": "004:173",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 11,
+   "refno": "11356928",
+   "duration_s": 1804,
+   "first_ayah": "004:174",
+   "last_ayah": "005:50",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 12,
+   "refno": "11356948",
+   "duration_s": 1734,
+   "first_ayah": "005:51",
+   "last_ayah": "005:115",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 13,
+   "refno": "11356908",
+   "duration_s": 1665,
+   "first_ayah": "005:116",
+   "last_ayah": "006:73",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 14,
+   "refno": "11356923",
+   "duration_s": 1782,
+   "first_ayah": "006:74",
+   "last_ayah": "006:144",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 15,
+   "refno": "11356910",
+   "duration_s": 1770,
+   "first_ayah": "006:145",
+   "last_ayah": "007:53",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 16,
+   "refno": "11356930",
+   "duration_s": 1789,
+   "first_ayah": "007:54",
+   "last_ayah": "007:145",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 17,
+   "refno": "11356932",
+   "duration_s": 1715,
+   "first_ayah": "007:146",
+   "last_ayah": "008:14",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 18,
+   "refno": "11356909",
+   "duration_s": 1741,
+   "first_ayah": "008:15",
+   "last_ayah": "009:16",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 19,
+   "refno": "11356913",
+   "duration_s": 1674,
+   "first_ayah": "009:17",
+   "last_ayah": "009:80",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 20,
+   "refno": "11356966",
+   "duration_s": 1793,
+   "first_ayah": "009:81",
+   "last_ayah": "010:21",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 21,
+   "refno": "11356921",
+   "duration_s": 1720,
+   "first_ayah": "010:22",
+   "last_ayah": "010:103",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 22,
+   "refno": "11356912",
+   "duration_s": 1772,
+   "first_ayah": "010:104",
+   "last_ayah": "011:76",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 23,
+   "refno": "11356936",
+   "duration_s": 1743,
+   "first_ayah": "011:77",
+   "last_ayah": "012:38",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 24,
+   "refno": "11356942",
+   "duration_s": 1788,
+   "first_ayah": "012:39",
+   "last_ayah": "013:7",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 25,
+   "refno": "11356938",
+   "duration_s": 1727,
+   "first_ayah": "013:8",
+   "last_ayah": "014:31",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 26,
+   "refno": "11356972",
+   "duration_s": 1840,
+   "first_ayah": "014:32",
+   "last_ayah": "016:29",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 27,
+   "refno": "11356914",
+   "duration_s": 1751,
+   "first_ayah": "016:30",
+   "last_ayah": "016:110",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 28,
+   "refno": "11356973",
+   "duration_s": 1803,
+   "first_ayah": "016:111",
+   "last_ayah": "017:77",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 29,
+   "refno": "11356967",
+   "duration_s": 1748,
+   "first_ayah": "017:78",
+   "last_ayah": "018:49",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 30,
+   "refno": "11356964",
+   "duration_s": 1766,
+   "first_ayah": "018:50",
+   "last_ayah": "019:55",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 31,
+   "refno": "11356968",
+   "duration_s": 1791,
+   "first_ayah": "019:56",
+   "last_ayah": "020:98",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 32,
+   "refno": "11356965",
+   "duration_s": 1786,
+   "first_ayah": "020:99",
+   "last_ayah": "021:86",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 33,
+   "refno": "11356954",
+   "duration_s": 1743,
+   "first_ayah": "021:87",
+   "last_ayah": "022:62",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 34,
+   "refno": "11356956",
+   "duration_s": 1803,
+   "first_ayah": "022:63",
+   "last_ayah": "023:114",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 35,
+   "refno": "11356951",
+   "duration_s": 1735,
+   "first_ayah": "023:115",
+   "last_ayah": "024:60",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 36,
+   "refno": "11356957",
+   "duration_s": 1825,
+   "first_ayah": "024:61",
+   "last_ayah": "026:40",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 37,
+   "refno": "11356934",
+   "duration_s": 1692,
+   "first_ayah": "026:41",
+   "last_ayah": "027:14",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 38,
+   "refno": "11356963",
+   "duration_s": 1714,
+   "first_ayah": "027:15",
+   "last_ayah": "028:19",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 39,
+   "refno": "11356941",
+   "duration_s": 1630,
+   "first_ayah": "028:20",
+   "last_ayah": "029:9",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 40,
+   "refno": "11356940",
+   "duration_s": 1828,
+   "first_ayah": "029:10",
+   "last_ayah": "030:37",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 41,
+   "refno": "11356944",
+   "duration_s": 1653,
+   "first_ayah": "030:38",
+   "last_ayah": "032:30",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 42,
+   "refno": "11356961",
+   "duration_s": 1745,
+   "first_ayah": "033:1",
+   "last_ayah": "033:73",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 43,
+   "refno": "11356959",
+   "duration_s": 1639,
+   "first_ayah": "034:1",
+   "last_ayah": "035:28",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 44,
+   "refno": "11356952",
+   "duration_s": 1780,
+   "first_ayah": "035:29",
+   "last_ayah": "037:61",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 45,
+   "refno": "11356922",
+   "duration_s": 1629,
+   "first_ayah": "037:62",
+   "last_ayah": "038:88",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 46,
+   "refno": "11356949",
+   "duration_s": 1745,
+   "first_ayah": "039:1",
+   "last_ayah": "040:20",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 47,
+   "refno": "11356958",
+   "duration_s": 1772,
+   "first_ayah": "040:21",
+   "last_ayah": "041:36",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 48,
+   "refno": "11356960",
+   "duration_s": 1782,
+   "first_ayah": "041:37",
+   "last_ayah": "043:25",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 49,
+   "refno": "11356945",
+   "duration_s": 1714,
+   "first_ayah": "043:26",
+   "last_ayah": "045:26",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 50,
+   "refno": "11356950",
+   "duration_s": 1793,
+   "first_ayah": "045:27",
+   "last_ayah": "048:9",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 51,
+   "refno": "11356929",
+   "duration_s": 1624,
+   "first_ayah": "048:10",
+   "last_ayah": "051:23",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 52,
+   "refno": "11356953",
+   "duration_s": 1740,
+   "first_ayah": "051:24",
+   "last_ayah": "054:55",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 53,
+   "refno": "11356943",
+   "duration_s": 1758,
+   "first_ayah": "055:1",
+   "last_ayah": "057:24",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 54,
+   "refno": "11356947",
+   "duration_s": 1703,
+   "first_ayah": "057:25",
+   "last_ayah": "060:9",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 55,
+   "refno": "11356955",
+   "duration_s": 1797,
+   "first_ayah": "060:10",
+   "last_ayah": "066:7",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 56,
+   "refno": "11356946",
+   "duration_s": 1794,
+   "first_ayah": "066:8",
+   "last_ayah": "071:20",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 57,
+   "refno": "11356974",
+   "duration_s": 1827,
+   "first_ayah": "071:21",
+   "last_ayah": "077:40",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 58,
+   "refno": "11356962",
+   "duration_s": 1740,
+   "first_ayah": "077:41",
+   "last_ayah": "087:19",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  },
+  {
+   "part": 59,
+   "refno": "11356937",
+   "duration_s": 1632,
+   "first_ayah": "088:1",
+   "last_ayah": "114:6",
+   "reciter": "الشيخ محمود حسين منصور",
+   "recitation": "المصحف المرتل",
+   "source": "misrquran.gov.eg catalogue: pioneer 15dcfc6d-469a-4805-a882-b1b708e3867a, mediaService.audioRef; ayah range from the file's own title; order from the catalogue order field"
+  }
+ ],
+ "complete": true,
+ "row_count": 59
+}
