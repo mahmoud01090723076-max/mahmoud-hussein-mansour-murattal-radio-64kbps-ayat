@@ -165,7 +165,8 @@
   "at": null,
   "source": "spans_010.json",
   "catalogue_s": 1793,
-  "delta_s": -0.451
+  "delta_s": -0.451,
+  "confirmed_by": "S2 write_surah register + fetch_gated gate, two independent measurements of the same file"
  },
  {
   "part": 21,
@@ -177,7 +178,8 @@
   "at": null,
   "source": "spans_010.json",
   "catalogue_s": 1720,
-  "delta_s": -0.147
+  "delta_s": -0.147,
+  "confirmed_by": "S2 write_surah register + fetch_gated gate, two independent measurements of the same file"
  },
  {
   "part": 22,
@@ -189,7 +191,8 @@
   "at": null,
   "source": "spans_010.json",
   "catalogue_s": 1772,
-  "delta_s": 0.221
+  "delta_s": 0.221,
+  "confirmed_by": "S2 write_surah register + fetch_gated gate, two independent measurements of the same file"
  },
  {
   "part": 23,
@@ -201,7 +204,56 @@
   "at": null,
   "source": "spans_011.json",
   "catalogue_s": 1743,
-  "delta_s": 0.421
+  "delta_s": 0.421,
+  "confirmed_by": "S2 write_surah register + fetch_gated gate, two independent measurements of the same file"
+ },
+ {
+  "part": 24,
+  "refno": "11356942",
+  "decoded_s": 1787.965,
+  "sha1_12": "a436a0c3eca1",
+  "bytes": 28608045,
+  "mode": "gated",
+  "at": null,
+  "source": "S2 write_surah register + fetch_gated gate (two independent measurements)",
+  "catalogue_s": 1788,
+  "delta_s": 0.035
+ },
+ {
+  "part": 25,
+  "refno": "11356938",
+  "decoded_s": 1726.765,
+  "sha1_12": "a55aa73dae29",
+  "bytes": 27628845,
+  "mode": "gated",
+  "at": null,
+  "source": "S2 write_surah register + fetch_gated gate (two independent measurements)",
+  "catalogue_s": 1727,
+  "delta_s": 0.235
+ },
+ {
+  "part": 26,
+  "refno": "11356972",
+  "decoded_s": 1839.805,
+  "sha1_12": "f3c7ea52971f",
+  "bytes": 29437485,
+  "mode": "gated",
+  "at": null,
+  "source": "S2 write_surah register + fetch_gated gate (two independent measurements)",
+  "catalogue_s": 1840,
+  "delta_s": 0.195
+ },
+ {
+  "part": 27,
+  "refno": "11356914",
+  "decoded_s": 1751.197,
+  "sha1_12": "f5e20f8112a3",
+  "bytes": 28019757,
+  "mode": "gated",
+  "at": null,
+  "source": "S2 write_surah register + fetch_gated gate (two independent measurements)",
+  "catalogue_s": 1751,
+  "delta_s": 0.197
  },
  {
   "part": 28,
@@ -213,7 +265,8 @@
   "at": null,
   "source": "spans_017.json",
   "catalogue_s": 1803,
-  "delta_s": 0.325
+  "delta_s": 0.325,
+  "confirmed_by": "S2 write_surah register + fetch_gated gate, two independent measurements of the same file"
  },
  {
   "part": 29,

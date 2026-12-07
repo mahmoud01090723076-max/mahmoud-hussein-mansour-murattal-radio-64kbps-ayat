@@ -15,9 +15,7 @@ import json, os, sys, time
 ROOT = os.environ.get('SPANROOT', '/tmp/w13')
 ED = os.environ.get('ED', '128')
 OUT = os.path.join(ROOT, 'work', 'mainread_std', ED)
-INSTRUMENT = ("faster-whisper 1.2.1, model small, int8, CPU, language ar, beam 1, word_timestamps on, "
-              "vad_filter off passed explicitly, no_speech_threshold and log_prob_threshold at their "
-              "defaults, unpadded, one whole-file read per delivered file")
+INSTRUMENT = ("faster-whisper 1.2.1, model small, int8, CPU, language ar, beam 1, word_timestamps on, condition_on_previous_text off passed explicitly, vad_filter off passed explicitly, no_speech_threshold and log_prob_threshold at their defaults, unpadded, one whole-file read per delivered file")
 
 
 def main():
